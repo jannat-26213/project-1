@@ -16,20 +16,22 @@ Non serve installare niente:
 ├── css/style.css         → grafica della pagina (anche tema scuro)
 ├── css/copertina.css     → copertina animata in cima
 ├── js/tema.js            → tema chiaro/scuro 🌙/☀️
-├── js/ricette-demo.js    → 14 ricette di esempio in 3 lingue
+├── js/ricette-demo.js    → 22 ricette di esempio in 3 lingue (con allergeni)
 ├── js/lingue.js          → testi della pagina in IT / EN / BN
-├── js/app.js             → ricerca e risultato
+├── js/app.js             → ricerca, risultato e "altre idee"
+├── js/profilo.js         → il mio profilo: allergie, dieta, ingredienti da evitare
+├── js/voce.js            → ricerca a voce 🎤
 ├── js/copertina.js       → animazione della copertina
 └── img/ricette/          → foto dei piatti
 ```
 
 ## Tecnologie
 
-HTML, CSS e JavaScript puro, senza server. localStorage ricorda la lingua e il tema scelti. In futuro: API di Claude per generare le ricette, Web Speech API per la lettura vocale, GitHub Pages per la pubblicazione.
+HTML, CSS e JavaScript puro, senza server. localStorage ricorda la lingua, il tema, il profilo e le ricette già viste. Web Speech API per dettare gli ingredienti. In futuro: API di Claude per generare le ricette, lettura vocale, GitHub Pages per la pubblicazione.
 
 ## Stato del progetto
 
-Per ora l'app funziona in **modalità demo**: cerca la ricetta più adatta tra 14 ricette di esempio, in base agli ingredienti e alla dieta scelta.
+Per ora l'app funziona in **modalità demo**: cerca la ricetta più adatta tra 22 ricette di esempio, in base agli ingredienti e alla dieta scelta.
 
 - [x] Copertina animata, colori caldi, modalità scura
 - [x] Layout responsive: una colonna su telefono, due su computer
@@ -37,6 +39,10 @@ Per ora l'app funziona in **modalità demo**: cerca la ricetta più adatta tra 1
 - [x] Filtri dieta: qualsiasi, vegetariana, vegana, halal, senza glutine, veloce
 - [x] Foto del piatto (con emoji se la foto manca)
 - [x] Più lingue: italiano, inglese, bengalese
+- [x] Ricerca a voce 🎤 (Chrome, Edge, Safari)
+- [x] Il mio profilo: allergie, dieta e ingredienti da evitare (le ricette non adatte non escono mai)
+- [x] Più idee per lo stesso ingrediente, senza riproporre sempre la stessa ricetta
+- [ ] Foto del frigo → ingredienti (serve l'AI)
 - [ ] Ricette generate dall'AI (API di Claude)
 - [ ] Ricette preferite (localStorage) e pagina Preferiti
 - [ ] Pulsante "Ascolta" (lettura vocale)

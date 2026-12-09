@@ -28,6 +28,8 @@ const elIngredienti = document.getElementById("ricetta-ingredienti");
 const elLegenda = document.getElementById("ricetta-legenda");
 const elPassaggi = document.getElementById("ricetta-passaggi");
 const bottoneAltraIdea = document.getElementById("altra-idea");
+const boxVarianti = document.getElementById("varianti");
+const listaVarianti = document.getElementById("varianti-lista");
 
 // Ricette trovate nell'ultima ricerca (per "Un'altra idea")
 let risultati = [];
@@ -35,6 +37,35 @@ let posizione = 0;
 let ingredientiUtente = [];
 // Ingredienti scritti ma vietati dal profilo (es. "uova" per chi è allergico)
 let ingredientiVietati = [];
+
+// Ricette viste di recente (le ultime prima). A parità di punti
+// proponiamo prima quelle NON viste, così non esce sempre la stessa.
+const MAX_VISTE = 10;
+let ricetteViste = leggiViste();
+
+function leggiViste() {
+  try {
+    const dati = JSON.parse(localStorage.getItem("ricetteViste"));
+    return Array.isArray(dati) ? dati.filter(function (id) { return typeof id === "string"; }) : [];
+  } catch (errore) {
+    return [];
+  }
+}
+
+function segnaComeVista(id) {
+  ricetteViste = [id].concat(ricetteViste.filter(function (x) { return x !== id; })).slice(0, MAX_VISTE);
+  try {
+    localStorage.setItem("ricetteViste", JSON.stringify(ricetteViste));
+  } catch (errore) {
+    // Non importa: vale finché la pagina resta aperta
+  }
+}
+
+// 0 = mai vista (o vista tanto tempo fa), più alto = vista più di recente
+function quantoRecente(id) {
+  const i = ricetteViste.indexOf(id);
+  return i === -1 ? 0 : MAX_VISTE - i;
+}
 
 // Chiave del messaggio di errore mostrato (per tradurlo se cambia la lingua)
 let erroreMostrato = null;
@@ -171,8 +202,12 @@ function cercaRicette(ingredienti, dieta) {
       return { ricetta: ricetta, punti: contaCorrispondenze(ricetta, ingredienti) };
     })
     .sort(function (x, y) {
-      // Prima chi usa più ingredienti; a parità, la ricetta più semplice
+      // 1) Prima chi usa più ingredienti
       if (y.punti !== x.punti) return y.punti - x.punti;
+      // 2) A parità di punti, prima quelle che non hai visto di recente
+      const vista = quantoRecente(x.ricetta.id) - quantoRecente(y.ricetta.id);
+      if (vista !== 0) return vista;
+      // 3) Poi la ricetta più semplice
       return x.ricetta.parole.length - y.ricetta.parole.length;
     });
 }
@@ -276,6 +311,8 @@ function mostraRicetta(risultato, animazione = true) {
 
   // Il pulsante "Un'altra idea" serve solo se ci sono altre ricette
   bottoneAltraIdea.hidden = risultati.length < 2;
+  mostraVarianti();
+  segnaComeVista(ricetta.id);
 
   // Mostra la ricetta con una piccola animazione
   boxVuoto.hidden = true;
@@ -285,6 +322,45 @@ function mostraRicetta(risultato, animazione = true) {
     void boxRicetta.offsetWidth; // fa ripartire l'animazione
     boxRicetta.classList.add("appare");
   }
+}
+
+// Le altre ricette che usano almeno uno degli ingredienti scritti,
+// come piccole schede con foto: un clic e si apre quella ricetta.
+function mostraVarianti() {
+  listaVarianti.replaceChildren();
+  risultati.forEach(function (risultato, indice) {
+    if (indice === posizione || risultato.punti === 0) return;
+    const ricetta = risultato.ricetta;
+    const testo = ricetta[linguaAttuale] || ricetta.it;
+
+    const bottone = document.createElement("button");
+    bottone.type = "button";
+    bottone.className = "variante";
+    if (ricetta.foto) {
+      const img = document.createElement("img");
+      img.src = ricetta.foto.file;
+      img.alt = "";
+      img.loading = "lazy";
+      img.width = 320;
+      img.height = 200;
+      img.className = "variante__foto";
+      bottone.appendChild(img);
+    } else {
+      bottone.appendChild(creaElemento("span", ricetta.emoji, "variante__foto variante__foto--emoji"));
+    }
+    bottone.appendChild(creaElemento("span", testo.nome, "variante__nome"));
+    bottone.appendChild(creaElemento("span", "⏱️ " + t("minuti", ricetta.tempo), "variante__tempo"));
+    bottone.addEventListener("click", function () {
+      posizione = indice;
+      mostraRicetta(risultati[posizione]);
+      sezioneRisultato.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    const voce = document.createElement("li");
+    voce.appendChild(bottone);
+    listaVarianti.appendChild(voce);
+  });
+  boxVarianti.hidden = listaVarianti.children.length === 0;
 }
 
 // chiave = nome del testo in js/lingue.js, es. "erroreVuoto"

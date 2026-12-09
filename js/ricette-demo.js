@@ -682,5 +682,360 @@ const RICETTE_DEMO = [
         "তাড়াতাড়ি নাড়ুন: পাস্তার গরমেই ক্রিম তৈরি হবে।"
       ]
     }
+  },
+  {
+    id: "pollo-curry",
+    emoji: "🍛",
+    foto: null,
+    tempo: 35,
+    diete: ["halal", "senza-glutine"],
+    allergeni: [],
+    parole: ["pollo", "cipolla", "aglio", "zenzero", "pomodoro", "curry",
+             "chicken", "onion", "garlic", "ginger", "tomato",
+             "মুরগি", "চিকেন", "পেঁয়াজ", "রসুন", "আদা", "টমেটো", "কারি"],
+    it: {
+      nome: "Pollo al curry",
+      ingredienti: ["2 petti di pollo (halal, se serve)", "1 cipolla", "2 spicchi d'aglio", "1 pezzetto di zenzero", "1 pomodoro", "2 cucchiaini di curry in polvere", "2 cucchiai di olio e sale q.b."],
+      passaggi: [
+        "Taglia il pollo a pezzi e trita la cipolla, l'aglio e lo zenzero.",
+        "Scalda l'olio in una pentola e fai dorare la cipolla per 5 minuti.",
+        "Aggiungi aglio, zenzero e curry e mescola per 1 minuto.",
+        "Unisci il pollo e cuocilo 5 minuti, girandolo spesso.",
+        "Aggiungi il pomodoro tagliato e mezzo bicchiere d'acqua, copri e cuoci 15 minuti.",
+        "Sala e servi caldo, magari con il riso."
+      ]
+    },
+    en: {
+      nome: "Chicken curry",
+      ingredienti: ["2 chicken breasts (halal, if needed)", "1 onion", "2 garlic cloves", "1 small piece of ginger", "1 tomato", "2 tsp curry powder", "2 tbsp oil and salt to taste"],
+      passaggi: [
+        "Cut the chicken into pieces and chop the onion, garlic and ginger.",
+        "Heat the oil in a pot and fry the onion for 5 minutes until golden.",
+        "Add the garlic, ginger and curry powder and stir for 1 minute.",
+        "Add the chicken and cook it for 5 minutes, turning it often.",
+        "Add the chopped tomato and half a glass of water, cover and cook for 15 minutes.",
+        "Add salt and serve hot, maybe with rice."
+      ]
+    },
+    bn: {
+      nome: "চিকেন কারি",
+      ingredienti: ["২টি মুরগির বুকের মাংস (প্রয়োজনে হালাল)", "১টি পেঁয়াজ", "২ কোয়া রসুন", "১ টুকরো আদা", "১টি টমেটো", "২ চা চামচ কারি পাউডার", "২ টেবিল চামচ তেল আর স্বাদমতো লবণ"],
+      passaggi: [
+        "মুরগি টুকরো করে কাটুন, পেঁয়াজ, রসুন আর আদা কুচি করুন।",
+        "হাঁড়িতে তেল গরম করে পেঁয়াজ ৫ মিনিট সোনালি করে ভাজুন।",
+        "রসুন, আদা আর কারি পাউডার দিয়ে ১ মিনিট নাড়ুন।",
+        "মুরগি দিয়ে ৫ মিনিট রান্না করুন, মাঝে মাঝে উল্টে দিন।",
+        "কাটা টমেটো আর আধা গ্লাস পানি দিয়ে ঢেকে ১৫ মিনিট রান্না করুন।",
+        "লবণ দিয়ে গরম গরম পরিবেশন করুন, ভাতের সাথে খেতে পারেন।"
+      ]
+    }
+  },
+  {
+    id: "pollo-patate",
+    emoji: "🍗",
+    foto: null,
+    tempo: 50,
+    diete: ["halal", "senza-glutine"],
+    allergeni: [],
+    parole: ["pollo", "patate", "rosmarino", "aglio",
+             "chicken", "potato", "rosemary", "garlic",
+             "মুরগি", "চিকেন", "আলু", "রসুন"],
+    it: {
+      nome: "Pollo e patate al forno",
+      ingredienti: ["4 cosce di pollo (halal, se serve)", "4 patate", "2 spicchi d'aglio", "2 rametti di rosmarino", "3 cucchiai di olio e sale q.b."],
+      passaggi: [
+        "Accendi il forno a 200 °C.",
+        "Sbuccia le patate e tagliale a spicchi.",
+        "Metti pollo e patate in una teglia con l'aglio e il rosmarino.",
+        "Condisci con olio e sale e mescola bene con le mani.",
+        "Cuoci in forno per 40 minuti, girando tutto a metà cottura."
+      ]
+    },
+    en: {
+      nome: "Roast chicken and potatoes",
+      ingredienti: ["4 chicken legs (halal, if needed)", "4 potatoes", "2 garlic cloves", "2 sprigs of rosemary", "3 tbsp oil and salt to taste"],
+      passaggi: [
+        "Heat the oven to 200 °C.",
+        "Peel the potatoes and cut them into wedges.",
+        "Put the chicken and potatoes in a baking tray with the garlic and rosemary.",
+        "Season with oil and salt and mix well with your hands.",
+        "Bake for 40 minutes, turning everything halfway through."
+      ]
+    },
+    bn: {
+      nome: "ওভেনে মুরগি আর আলু",
+      ingredienti: ["৪টি মুরগির রান (প্রয়োজনে হালাল)", "৪টি আলু", "২ কোয়া রসুন", "২টি রোজমেরির ডাল", "৩ টেবিল চামচ তেল আর স্বাদমতো লবণ"],
+      passaggi: [
+        "ওভেন ২০০ °C-তে গরম করুন।",
+        "আলুর খোসা ছাড়িয়ে লম্বা টুকরো করে কাটুন।",
+        "একটি ট্রেতে মুরগি, আলু, রসুন আর রোজমেরি রাখুন।",
+        "তেল আর লবণ দিয়ে হাত দিয়ে ভালো করে মেখে নিন।",
+        "৪০ মিনিট বেক করুন, মাঝপথে সব উল্টে দিন।"
+      ]
+    }
+  },
+  {
+    id: "riso-pollo",
+    emoji: "🍚",
+    foto: null,
+    tempo: 25,
+    diete: ["halal", "senza-glutine"],
+    allergeni: ["uova"],
+    parole: ["riso", "pollo", "uova", "piselli", "carote", "cipolla",
+             "rice", "chicken", "egg", "peas", "carrot", "onion",
+             "চাল", "ভাত", "মুরগি", "চিকেন", "ডিম", "মটরশুঁটি", "গাজর", "পেঁয়াজ"],
+    it: {
+      nome: "Riso saltato con pollo",
+      ingredienti: ["300 g di riso già cotto (anche avanzato)", "1 petto di pollo (halal, se serve)", "2 uova", "100 g di piselli", "1 carota", "1/2 cipolla", "2 cucchiai di olio e sale q.b."],
+      passaggi: [
+        "Taglia il pollo a cubetti, la carota e la cipolla a pezzetti piccoli.",
+        "In una padella grande scalda l'olio e cuoci il pollo per 5 minuti.",
+        "Aggiungi cipolla, carota e piselli e cuoci altri 5 minuti.",
+        "Sposta tutto da un lato, rompi le uova nella padella e strapazzale.",
+        "Aggiungi il riso, mescola bene a fuoco alto per 3 minuti e sala."
+      ]
+    },
+    en: {
+      nome: "Chicken fried rice",
+      ingredienti: ["300 g cooked rice (leftovers are fine)", "1 chicken breast (halal, if needed)", "2 eggs", "100 g peas", "1 carrot", "1/2 onion", "2 tbsp oil and salt to taste"],
+      passaggi: [
+        "Dice the chicken and chop the carrot and onion into small pieces.",
+        "Heat the oil in a large pan and cook the chicken for 5 minutes.",
+        "Add the onion, carrot and peas and cook for 5 more minutes.",
+        "Push everything to one side, crack the eggs into the pan and scramble them.",
+        "Add the rice, stir well over high heat for 3 minutes and add salt."
+      ]
+    },
+    bn: {
+      nome: "চিকেন ফ্রাইড রাইস",
+      ingredienti: ["৩০০ গ্রাম রান্না করা ভাত (বাসি ভাতও চলবে)", "১টি মুরগির বুকের মাংস (প্রয়োজনে হালাল)", "২টি ডিম", "১০০ গ্রাম মটরশুঁটি", "১টি গাজর", "আধা পেঁয়াজ", "২ টেবিল চামচ তেল আর স্বাদমতো লবণ"],
+      passaggi: [
+        "মুরগি ছোট ছোট টুকরো করুন, গাজর আর পেঁয়াজ কুচি করুন।",
+        "বড় প্যানে তেল গরম করে মুরগি ৫ মিনিট রান্না করুন।",
+        "পেঁয়াজ, গাজর আর মটরশুঁটি দিয়ে আরও ৫ মিনিট রান্না করুন।",
+        "সব এক পাশে সরিয়ে ডিম ভেঙে দিন আর নেড়ে ঝুরি করুন।",
+        "ভাত দিয়ে বেশি আঁচে ৩ মিনিট ভালো করে নাড়ুন, লবণ দিন।"
+      ]
+    }
+  },
+  {
+    id: "uova-purgatorio",
+    emoji: "🍅",
+    foto: null,
+    tempo: 20,
+    diete: ["vegetariana", "halal", "senza-glutine"],
+    allergeni: ["uova"],
+    parole: ["uova", "pomodoro", "pelati", "cipolla", "aglio", "prezzemolo",
+             "egg", "tomato", "onion", "garlic", "parsley", "shakshuka",
+             "ডিম", "টমেটো", "পেঁয়াজ", "রসুন"],
+    it: {
+      nome: "Uova in purgatorio",
+      ingredienti: ["4 uova", "400 g di pomodori pelati", "1/2 cipolla", "1 spicchio d'aglio", "Un pizzico di peperoncino (se ti piace)", "Prezzemolo, olio e sale q.b."],
+      passaggi: [
+        "Trita la cipolla e l'aglio e falli rosolare nell'olio per 3 minuti.",
+        "Aggiungi i pelati schiacciati, il sale e il peperoncino e cuoci 8 minuti.",
+        "Con un cucchiaio fai 4 buchette nel sugo.",
+        "Rompi un uovo in ogni buchetta, copri e cuoci 5–6 minuti.",
+        "Spolvera con il prezzemolo e servi con il pane (o senza, se eviti il glutine)."
+      ]
+    },
+    en: {
+      nome: "Eggs in tomato sauce",
+      ingredienti: ["4 eggs", "400 g peeled tomatoes", "1/2 onion", "1 garlic clove", "A pinch of chilli (if you like it)", "Parsley, oil and salt to taste"],
+      passaggi: [
+        "Chop the onion and garlic and fry them in the oil for 3 minutes.",
+        "Add the crushed tomatoes, salt and chilli and cook for 8 minutes.",
+        "Use a spoon to make 4 small wells in the sauce.",
+        "Crack an egg into each well, cover and cook for 5–6 minutes.",
+        "Sprinkle with parsley and serve with bread (or without, if you avoid gluten)."
+      ]
+    },
+    bn: {
+      nome: "টমেটো সসে ডিম",
+      ingredienti: ["৪টি ডিম", "৪০০ গ্রাম খোসা ছাড়ানো টমেটো", "আধা পেঁয়াজ", "১ কোয়া রসুন", "এক চিমটি মরিচ গুঁড়া (পছন্দ হলে)", "ধনেপাতা বা পার্সলে, তেল আর স্বাদমতো লবণ"],
+      passaggi: [
+        "পেঁয়াজ আর রসুন কুচি করে তেলে ৩ মিনিট ভাজুন।",
+        "চটকানো টমেটো, লবণ আর মরিচ দিয়ে ৮ মিনিট রান্না করুন।",
+        "চামচ দিয়ে সসে ৪টি ছোট গর্ত করুন।",
+        "প্রতিটি গর্তে একটি করে ডিম ভেঙে দিন, ঢেকে ৫–৬ মিনিট রান্না করুন।",
+        "ওপরে পাতা ছড়িয়ে রুটির সাথে পরিবেশন করুন (গ্লুটেন এড়ালে রুটি ছাড়া)।"
+      ]
+    }
+  },
+  {
+    id: "pasta-zucchine",
+    emoji: "🥒",
+    foto: null,
+    tempo: 20,
+    diete: ["vegetariana", "vegana", "halal"],
+    allergeni: ["glutine"],
+    parole: ["pasta", "zucchine", "aglio", "basilico",
+             "zucchini", "courgette", "garlic", "basil",
+             "পাস্তা", "জুকিনি", "রসুন", "বেসিল"],
+    it: {
+      nome: "Pasta con le zucchine",
+      ingredienti: ["200 g di pasta", "2 zucchine", "1 spicchio d'aglio", "Qualche foglia di basilico", "3 cucchiai di olio d'oliva", "Sale q.b."],
+      passaggi: [
+        "Metti a bollire una pentola d'acqua salata.",
+        "Taglia le zucchine a rondelle sottili.",
+        "In padella scalda l'olio con l'aglio e aggiungi le zucchine.",
+        "Cuocile 10 minuti finché sono morbide e dorate, poi sala.",
+        "Cuoci la pasta, scolala e mescolala con le zucchine e il basilico."
+      ]
+    },
+    en: {
+      nome: "Pasta with courgettes",
+      ingredienti: ["200 g pasta", "2 courgettes (zucchini)", "1 garlic clove", "A few basil leaves", "3 tbsp olive oil", "Salt to taste"],
+      passaggi: [
+        "Bring a pot of salted water to the boil.",
+        "Slice the courgettes into thin rounds.",
+        "Heat the oil with the garlic in a pan and add the courgettes.",
+        "Cook them for 10 minutes until soft and golden, then add salt.",
+        "Cook the pasta, drain it and mix it with the courgettes and basil."
+      ]
+    },
+    bn: {
+      nome: "জুকিনি পাস্তা",
+      ingredienti: ["২০০ গ্রাম পাস্তা", "২টি জুকিনি", "১ কোয়া রসুন", "কয়েকটি বেসিল পাতা", "৩ টেবিল চামচ অলিভ অয়েল", "স্বাদমতো লবণ"],
+      passaggi: [
+        "একটি হাঁড়িতে লবণ দেওয়া পানি ফুটতে দিন।",
+        "জুকিনি পাতলা গোল গোল করে কাটুন।",
+        "প্যানে রসুন দিয়ে তেল গরম করে জুকিনি দিন।",
+        "নরম আর সোনালি হওয়া পর্যন্ত ১০ মিনিট রান্না করে লবণ দিন।",
+        "পাস্তা সেদ্ধ করে ছেঁকে জুকিনি আর বেসিলের সাথে মিশিয়ে নিন।"
+      ]
+    }
+  },
+  {
+    id: "ceci-curry",
+    emoji: "🫘",
+    foto: null,
+    tempo: 25,
+    diete: ["vegetariana", "vegana", "halal", "senza-glutine"],
+    allergeni: [],
+    parole: ["ceci", "cipolla", "aglio", "zenzero", "pomodoro", "curry", "curcuma",
+             "chickpea", "onion", "garlic", "ginger", "tomato", "turmeric", "chana",
+             "ছোলা", "কাবুলি", "পেঁয়াজ", "রসুন", "আদা", "টমেটো", "হলুদ", "কারি"],
+    it: {
+      nome: "Curry di ceci",
+      ingredienti: ["2 scatole di ceci", "1 cipolla", "2 spicchi d'aglio", "1 pezzetto di zenzero", "2 pomodori", "1 cucchiaino di curry in polvere", "1/2 cucchiaino di curcuma", "2 cucchiai di olio e sale q.b."],
+      passaggi: [
+        "Trita la cipolla, l'aglio e lo zenzero.",
+        "Scalda l'olio in una pentola e fai dorare la cipolla per 5 minuti.",
+        "Aggiungi aglio, zenzero, curry e curcuma e mescola per 1 minuto.",
+        "Unisci i pomodori a pezzetti e cuoci 5 minuti.",
+        "Aggiungi i ceci scolati e un po' d'acqua, cuoci 10 minuti e sala."
+      ]
+    },
+    en: {
+      nome: "Chickpea curry",
+      ingredienti: ["2 cans of chickpeas", "1 onion", "2 garlic cloves", "1 small piece of ginger", "2 tomatoes", "1 tsp curry powder", "1/2 tsp turmeric", "2 tbsp oil and salt to taste"],
+      passaggi: [
+        "Chop the onion, garlic and ginger.",
+        "Heat the oil in a pot and fry the onion for 5 minutes until golden.",
+        "Add the garlic, ginger, curry powder and turmeric and stir for 1 minute.",
+        "Add the chopped tomatoes and cook for 5 minutes.",
+        "Add the drained chickpeas and a little water, cook for 10 minutes and add salt."
+      ]
+    },
+    bn: {
+      nome: "ছোলার কারি",
+      ingredienti: ["২ কৌটা কাবুলি ছোলা", "১টি পেঁয়াজ", "২ কোয়া রসুন", "১ টুকরো আদা", "২টি টমেটো", "১ চা চামচ কারি পাউডার", "আধা চা চামচ হলুদ গুঁড়া", "২ টেবিল চামচ তেল আর স্বাদমতো লবণ"],
+      passaggi: [
+        "পেঁয়াজ, রসুন আর আদা কুচি করুন।",
+        "হাঁড়িতে তেল গরম করে পেঁয়াজ ৫ মিনিট সোনালি করে ভাজুন।",
+        "রসুন, আদা, কারি পাউডার আর হলুদ দিয়ে ১ মিনিট নাড়ুন।",
+        "কাটা টমেটো দিয়ে ৫ মিনিট রান্না করুন।",
+        "পানি ঝরানো ছোলা আর একটু পানি দিয়ে ১০ মিনিট রান্না করুন, লবণ দিন।"
+      ]
+    }
+  },
+  {
+    id: "pasta-ceci",
+    emoji: "🥣",
+    foto: null,
+    tempo: 25,
+    diete: ["vegetariana", "vegana", "halal"],
+    allergeni: ["glutine"],
+    parole: ["pasta", "ceci", "aglio", "rosmarino", "pomodoro",
+             "chickpea", "garlic", "rosemary", "tomato",
+             "পাস্তা", "ছোলা", "কাবুলি", "রসুন", "টমেটো"],
+    it: {
+      nome: "Pasta e ceci",
+      ingredienti: ["150 g di pasta corta", "1 scatola di ceci", "1 spicchio d'aglio", "1 rametto di rosmarino", "1 cucchiaio di concentrato di pomodoro", "2 cucchiai di olio e sale q.b."],
+      passaggi: [
+        "Scalda l'olio in una pentola con l'aglio e il rosmarino per 1 minuto.",
+        "Aggiungi i ceci scolati e il concentrato di pomodoro e mescola.",
+        "Versa mezzo litro d'acqua, sala e porta a bollore.",
+        "Schiaccia metà dei ceci con una forchetta: la minestra diventa cremosa.",
+        "Butta la pasta direttamente nella pentola e cuocila mescolando spesso."
+      ]
+    },
+    en: {
+      nome: "Pasta and chickpeas",
+      ingredienti: ["150 g short pasta", "1 can of chickpeas", "1 garlic clove", "1 sprig of rosemary", "1 tbsp tomato paste", "2 tbsp oil and salt to taste"],
+      passaggi: [
+        "Heat the oil in a pot with the garlic and rosemary for 1 minute.",
+        "Add the drained chickpeas and the tomato paste and stir.",
+        "Pour in half a litre of water, add salt and bring to the boil.",
+        "Mash half of the chickpeas with a fork so the soup becomes creamy.",
+        "Add the pasta straight into the pot and cook it, stirring often."
+      ]
+    },
+    bn: {
+      nome: "ছোলা পাস্তা",
+      ingredienti: ["১৫০ গ্রাম ছোট পাস্তা", "১ কৌটা কাবুলি ছোলা", "১ কোয়া রসুন", "১টি রোজমেরির ডাল", "১ টেবিল চামচ টমেটো পেস্ট", "২ টেবিল চামচ তেল আর স্বাদমতো লবণ"],
+      passaggi: [
+        "হাঁড়িতে রসুন আর রোজমেরি দিয়ে তেল ১ মিনিট গরম করুন।",
+        "পানি ঝরানো ছোলা আর টমেটো পেস্ট দিয়ে নাড়ুন।",
+        "আধা লিটার পানি আর লবণ দিয়ে ফুটতে দিন।",
+        "কাঁটাচামচ দিয়ে অর্ধেক ছোলা চটকে দিন, স্যুপটা ঘন হবে।",
+        "পাস্তা সরাসরি হাঁড়িতে দিয়ে বারবার নেড়ে সেদ্ধ করুন।"
+      ]
+    }
+  },
+  {
+    id: "aloo-bhaji",
+    emoji: "🥔",
+    foto: null,
+    tempo: 25,
+    diete: ["vegetariana", "vegana", "halal", "senza-glutine"],
+    allergeni: [],
+    parole: ["patate", "cipolla", "peperoncino", "curcuma", "cumino",
+             "potato", "onion", "chili", "chilli", "turmeric", "cumin", "aloo",
+             "আলু", "পেঁয়াজ", "মরিচ", "লঙ্কা", "হলুদ", "জিরা"],
+    it: {
+      nome: "Patate speziate (aloo bhaji)",
+      ingredienti: ["4 patate", "1 cipolla", "2 peperoncini verdi", "1/2 cucchiaino di curcuma", "1/2 cucchiaino di cumino", "3 cucchiai di olio e sale q.b."],
+      passaggi: [
+        "Sbuccia le patate e tagliale a bastoncini sottili.",
+        "Affetta la cipolla e taglia a metà i peperoncini.",
+        "Scalda l'olio in padella e fai sfrigolare il cumino per 30 secondi.",
+        "Aggiungi cipolla, peperoncini, patate, curcuma e sale e mescola.",
+        "Copri e cuoci 15 minuti a fuoco medio, girando ogni tanto, finché sono morbide."
+      ]
+    },
+    en: {
+      nome: "Spiced potatoes (aloo bhaji)",
+      ingredienti: ["4 potatoes", "1 onion", "2 green chillies", "1/2 tsp turmeric", "1/2 tsp cumin", "3 tbsp oil and salt to taste"],
+      passaggi: [
+        "Peel the potatoes and cut them into thin sticks.",
+        "Slice the onion and cut the chillies in half.",
+        "Heat the oil in a pan and let the cumin sizzle for 30 seconds.",
+        "Add the onion, chillies, potatoes, turmeric and salt and stir.",
+        "Cover and cook for 15 minutes over medium heat, stirring now and then, until soft."
+      ]
+    },
+    bn: {
+      nome: "আলু ভাজি",
+      ingredienti: ["৪টি আলু", "১টি পেঁয়াজ", "২টি কাঁচা মরিচ", "আধা চা চামচ হলুদ গুঁড়া", "আধা চা চামচ জিরা", "৩ টেবিল চামচ তেল আর স্বাদমতো লবণ"],
+      passaggi: [
+        "আলুর খোসা ছাড়িয়ে পাতলা লম্বা করে কাটুন।",
+        "পেঁয়াজ কুচি করুন আর মরিচ মাঝখান দিয়ে চিরে নিন।",
+        "প্যানে তেল গরম করে জিরা ৩০ সেকেন্ড ফোড়ন দিন।",
+        "পেঁয়াজ, মরিচ, আলু, হলুদ আর লবণ দিয়ে নাড়ুন।",
+        "ঢেকে মাঝারি আঁচে ১৫ মিনিট রান্না করুন, মাঝে মাঝে নেড়ে দিন, যতক্ষণ না আলু নরম হয়।"
+      ]
+    }
   }
 ];
