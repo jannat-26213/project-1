@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cosa cucino oggi?</title>
   <meta name="description" content="Scrivi gli ingredienti che hai in casa e ricevi una ricetta con passaggi semplici.">
+  <meta name="theme-color" content="#EA580C">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
 
-  <!-- Font: Poppins da Google Fonts -->
+  <!-- Tema chiaro/scuro: va caricato subito, così la pagina non "lampeggia" -->
+  <script src="js/tema.js"></script>
+
+  <!-- Font: Fraunces per i titoli, Poppins per il testo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -23,22 +27,31 @@
         <span class="logo__icona" aria-hidden="true">🍳</span>
         Cosa cucino oggi?
       </a>
-      <span class="badge-demo" title="Per ora l'app usa ricette di esempio, senza AI">Modalità demo</span>
+      <div class="intestazione__azioni">
+        <span class="badge-demo" title="Per ora l'app usa ricette di esempio, senza AI">Modalità demo</span>
+        <button type="button" id="cambia-tema" class="bottone-tema" aria-label="Attiva la modalità scura" aria-pressed="false">
+          <span class="bottone-tema__luna" aria-hidden="true">🌙</span>
+          <span class="bottone-tema__sole" aria-hidden="true">☀️</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="contenitore">
-
-    <!-- ===== Presentazione ===== -->
-    <section class="presentazione">
+  <!-- ===== Banner ===== -->
+  <section class="hero">
+    <div class="contenitore hero__contenuto">
+      <p class="hero__etichetta">🔥 Ricette facili con quello che hai in casa</p>
       <h1>Cosa cucino oggi?</h1>
-      <p>Scrivi gli ingredienti che hai in casa: ti proponiamo una ricetta con passaggi semplici.</p>
-    </section>
+      <p class="hero__testo">Scrivi gli ingredienti che hai in frigo: ti proponiamo una ricetta gustosa, con passaggi semplici.</p>
+    </div>
+  </section>
+
+  <main class="contenitore">
 
     <div class="griglia">
 
       <!-- ===== Modulo di ricerca ===== -->
-      <section class="scheda" aria-labelledby="titolo-cerca">
+      <section class="scheda scheda--cerca" aria-labelledby="titolo-cerca">
         <h2 id="titolo-cerca">Cerca una ricetta</h2>
 
         <form id="modulo-ricerca" novalidate>
@@ -62,7 +75,7 @@
             <div class="filtri">
               <label class="filtro">
                 <input type="radio" name="dieta" value="qualsiasi" checked>
-                <span>Qualsiasi</span>
+                <span>🍽️ Qualsiasi</span>
               </label>
               <label class="filtro">
                 <input type="radio" name="dieta" value="vegetariana">
@@ -89,34 +102,46 @@
 
           <p id="errore" class="errore" role="alert" hidden></p>
 
-          <button type="submit" class="bottone">Trova ricetta</button>
+          <button type="submit" class="bottone">Trova ricetta <span aria-hidden="true">→</span></button>
         </form>
       </section>
 
       <!-- ===== Risultato ===== -->
-      <section id="risultato" class="scheda risultato" aria-live="polite" aria-label="Ricetta proposta">
+      <section id="risultato" class="scheda scheda--risultato" aria-live="polite" aria-label="Ricetta proposta">
 
         <!-- Messaggio iniziale, prima della ricerca -->
         <div id="vuoto" class="vuoto">
-          <span class="vuoto__icona" aria-hidden="true">🥕</span>
-          <p>La tua ricetta apparirà qui.</p>
+          <div class="vuoto__icone" aria-hidden="true">
+            <span>🍅</span><span>🧄</span><span>🥕</span>
+          </div>
+          <p class="vuoto__titolo">La tua ricetta apparirà qui</p>
+          <p>Scrivi qualche ingrediente e premi “Trova ricetta”.</p>
         </div>
 
         <!-- La ricetta (nascosta finché non si cerca) -->
         <article id="ricetta" hidden>
-          <div id="ricetta-emoji" class="ricetta__immagine" aria-hidden="true"></div>
-          <p id="ricetta-avviso" class="avviso" hidden></p>
-          <h2 id="ricetta-nome" class="ricetta__nome"></h2>
-          <ul id="ricetta-etichette" class="etichette"></ul>
+          <figure id="ricetta-figura" class="ricetta__figura">
+            <img id="ricetta-foto" class="ricetta__foto" src="" alt="" width="960" height="600">
+            <!-- Se la foto non si carica, si vede l'emoji -->
+            <span id="ricetta-emoji" class="ricetta__emoji" aria-hidden="true"></span>
+            <span id="ricetta-tempo" class="ricetta__tempo"></span>
+          </figure>
+          <p id="ricetta-credito" class="credito"></p>
 
-          <h3>Ingredienti</h3>
-          <ul id="ricetta-ingredienti" class="lista-ingredienti"></ul>
-          <p id="ricetta-legenda" class="legenda" hidden>✓ = ingredienti che hai già</p>
+          <div class="ricetta__corpo">
+            <p id="ricetta-avviso" class="avviso" hidden></p>
+            <h2 id="ricetta-nome" class="ricetta__nome"></h2>
+            <ul id="ricetta-etichette" class="etichette"></ul>
 
-          <h3>Passaggi</h3>
-          <ol id="ricetta-passaggi" class="lista-passaggi"></ol>
+            <h3>Ingredienti</h3>
+            <ul id="ricetta-ingredienti" class="lista-ingredienti"></ul>
+            <p id="ricetta-legenda" class="legenda" hidden>✓ = ingredienti che hai già</p>
 
-          <button type="button" id="altra-idea" class="bottone bottone--secondario">Un'altra idea</button>
+            <h3>Passaggi</h3>
+            <ol id="ricetta-passaggi" class="lista-passaggi"></ol>
+
+            <button type="button" id="altra-idea" class="bottone bottone--secondario">🔄 Un'altra idea</button>
+          </div>
         </article>
       </section>
 
@@ -126,9 +151,21 @@
     <section class="info" aria-labelledby="titolo-info">
       <h2 id="titolo-info">Come funziona</h2>
       <ol class="passi-info">
-        <li><span aria-hidden="true">✍️</span> Scrivi gli ingredienti che hai in casa.</li>
-        <li><span aria-hidden="true">🥗</span> Scegli la tua dieta.</li>
-        <li><span aria-hidden="true">👩‍🍳</span> Segui i passaggi e buon appetito!</li>
+        <li>
+          <span class="passi-info__icona" aria-hidden="true">✍️</span>
+          <strong>Scrivi</strong>
+          gli ingredienti che hai in casa.
+        </li>
+        <li>
+          <span class="passi-info__icona" aria-hidden="true">🥗</span>
+          <strong>Scegli</strong>
+          la tua dieta.
+        </li>
+        <li>
+          <span class="passi-info__icona" aria-hidden="true">👩‍🍳</span>
+          <strong>Cucina</strong>
+          seguendo i passaggi. Buon appetito!
+        </li>
       </ol>
       <p class="nota">Per ora l'app usa ricette di esempio (modalità demo). Presto le ricette saranno create dall'intelligenza artificiale.</p>
     </section>
@@ -138,6 +175,7 @@
   <footer class="piede">
     <div class="contenitore">
       <p>Cosa cucino oggi? · Progetto scolastico 2026</p>
+      <p id="credito-banner" class="credito"></p>
     </div>
   </footer>
 
