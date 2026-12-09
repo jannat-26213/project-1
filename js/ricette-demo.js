@@ -1032,7 +1032,12 @@ const RICETTE_DEMO = [
   {
     id: "aloo-bhaji",
     emoji: "🥔",
-    foto: null,
+    foto: {
+      file: "img/ricette/aloo-bhaji.jpg",
+      autore: "Priyam1307",
+      licenza: "CC BY-SA 4.0",
+      link: "https://commons.wikimedia.org/wiki/File:Bhaji,_roti_and_mirchi1.jpg"
+    },
     tempo: 25,
     diete: ["vegetariana", "vegana", "halal", "senza-glutine"],
     allergeni: [],
