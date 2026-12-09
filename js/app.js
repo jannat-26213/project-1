@@ -3,6 +3,7 @@
    ---------------------------------------------------------
    Per ora l'app è in MODALITÀ DEMO: cerca la ricetta più
    adatta tra quelle in js/ricette-demo.js.
+   I testi nelle 3 lingue arrivano da js/lingue.js (funzione t).
    Più avanti qui collegheremo l'AI (js/ai.js).
    ========================================================= */
 
@@ -26,18 +27,13 @@ const elLegenda = document.getElementById("ricetta-legenda");
 const elPassaggi = document.getElementById("ricetta-passaggi");
 const bottoneAltraIdea = document.getElementById("altra-idea");
 
-// Nomi delle diete da mostrare nelle etichette
-const NOMI_DIETE = {
-  "vegetariana": "Vegetariana",
-  "vegana": "Vegana",
-  "halal": "Halal",
-  "senza-glutine": "Senza glutine"
-};
-
 // Ricette trovate nell'ultima ricerca (per "Un'altra idea")
 let risultati = [];
 let posizione = 0;
 let ingredientiUtente = [];
+
+// Chiave del messaggio di errore mostrato (per tradurlo se cambia la lingua)
+let erroreMostrato = null;
 
 /* ---------------------------------------------------------
    Funzioni di aiuto per confrontare gli ingredienti
@@ -52,11 +48,17 @@ function normalizza(testo) {
     .trim();
 }
 
-// Toglie l'ultima vocale: "pomodori" e "pomodoro" → "pomodor"
-// così singolare e plurale vengono riconosciuti come uguali.
+// Riduce la parola alla sua "radice", così singolare e plurale
+// vengono riconosciuti come uguali:
+// "pomodori" e "pomodoro" → "pomodor", "eggs" e "egg" → "egg"
 function radice(parola) {
+  // Plurale inglese con la "s" finale (ma non "ss")
+  if (parola.length > 3 && parola.endsWith("s") && !parola.endsWith("ss")) {
+    parola = parola.slice(0, -1);
+  }
+  // Ultima vocale (italiano e inglese)
   if (parola.length > 3 && /[aeiou]$/.test(parola)) {
-    return parola.slice(0, -1);
+    parola = parola.slice(0, -1);
   }
   return parola;
 }
@@ -141,16 +143,16 @@ function scriviCredito(elemento, foto) {
   link.href = foto.link;
   link.target = "_blank";
   link.rel = "noopener";
-  elemento.append("Foto: ", link, " · " + foto.licenza);
+  elemento.append(t("foto"), link, " · " + foto.licenza);
 }
 
 // Mostra la foto del piatto; se manca o non si carica, mostra l'emoji
-function mostraFoto(ricetta) {
+function mostraFoto(ricetta, nome) {
   elEmoji.textContent = ricetta.emoji;
   if (ricetta.foto) {
     elFigura.classList.remove("senza-foto");
     elFoto.src = ricetta.foto.file;
-    elFoto.alt = "Foto del piatto: " + ricetta.nome;
+    elFoto.alt = t("fotoAlt") + nome;
     scriviCredito(elCredito, ricetta.foto);
   } else {
     elFigura.classList.add("senza-foto");
@@ -165,32 +167,35 @@ elFoto.addEventListener("error", function () {
   scriviCredito(elCredito, null);
 });
 
-function mostraRicetta(risultato) {
+// animazione = false quando cambia solo la lingua
+function mostraRicetta(risultato, animazione = true) {
   const ricetta = risultato.ricetta;
+  // Nome, ingredienti e passaggi nella lingua scelta
+  const testo = ricetta[linguaAttuale] || ricetta.it;
 
   // Avviso se la ricetta non usa nessuno degli ingredienti scritti
   if (risultato.punti === 0) {
-    elAvviso.textContent = "Nessuna ricetta usa questi ingredienti, ma ecco comunque un'idea.";
+    elAvviso.textContent = t("avvisoNessuna");
     elAvviso.hidden = false;
   } else {
     elAvviso.hidden = true;
   }
 
-  mostraFoto(ricetta);
-  elTempo.textContent = "⏱️ " + ricetta.tempo + " minuti";
-  elNome.textContent = ricetta.nome;
+  mostraFoto(ricetta, testo.nome);
+  elTempo.textContent = "⏱️ " + t("minuti", ricetta.tempo);
+  elNome.textContent = testo.nome;
 
   // Badge colorati delle diete (es. classe "badge badge--vegana")
   elEtichette.replaceChildren();
   for (const dieta of ricetta.diete) {
-    elEtichette.appendChild(creaElemento("li", NOMI_DIETE[dieta], "badge badge--" + dieta));
+    elEtichette.appendChild(creaElemento("li", t(CHIAVI_DIETE[dieta]), "badge badge--" + dieta));
   }
   elEtichette.hidden = ricetta.diete.length === 0;
 
   // Ingredienti: ✓ per quelli che l'utente ha già
   elIngredienti.replaceChildren();
   let quantiNeHai = 0;
-  for (const voce of ricetta.ingredienti) {
+  for (const voce of testo.ingredienti) {
     const ceLHai = ingredientiUtente.some(function (ingrediente) {
       return voce.split(/[\s',]+/).some(function (parolaVoce) {
         return parolaVoce.length > 2 && corrisponde(ingrediente, parolaVoce);
@@ -203,7 +208,7 @@ function mostraRicetta(risultato) {
 
   // Passaggi
   elPassaggi.replaceChildren();
-  for (const passo of ricetta.passaggi) {
+  for (const passo of testo.passaggi) {
     elPassaggi.appendChild(creaElemento("li", passo));
   }
 
@@ -213,19 +218,24 @@ function mostraRicetta(risultato) {
   // Mostra la ricetta con una piccola animazione
   boxVuoto.hidden = true;
   boxRicetta.hidden = false;
-  boxRicetta.classList.remove("appare");
-  void boxRicetta.offsetWidth; // fa ripartire l'animazione
-  boxRicetta.classList.add("appare");
+  if (animazione) {
+    boxRicetta.classList.remove("appare");
+    void boxRicetta.offsetWidth; // fa ripartire l'animazione
+    boxRicetta.classList.add("appare");
+  }
 }
 
-function mostraErrore(messaggio) {
-  boxErrore.textContent = messaggio;
+// chiave = nome del testo in js/lingue.js, es. "erroreVuoto"
+function mostraErrore(chiave) {
+  erroreMostrato = chiave;
+  boxErrore.textContent = t(chiave);
   boxErrore.hidden = false;
   campoIngredienti.setAttribute("aria-invalid", "true");
   campoIngredienti.focus();
 }
 
 function nascondiErrore() {
+  erroreMostrato = null;
   boxErrore.hidden = true;
   campoIngredienti.removeAttribute("aria-invalid");
 }
@@ -247,7 +257,7 @@ function scorriAlRisultato() {
 function eseguiRicerca() {
   ingredientiUtente = leggiIngredienti(campoIngredienti.value);
   if (ingredientiUtente.length === 0) {
-    mostraErrore("Scrivi almeno un ingrediente.");
+    mostraErrore("erroreVuoto");
     return false;
   }
   nascondiErrore();
@@ -302,5 +312,12 @@ document.querySelectorAll(".chip").forEach(function (chip) {
 // Mentre l'utente scrive, togliamo l'errore
 campoIngredienti.addEventListener("input", nascondiErrore);
 
-// Credito della foto del banner, nel piè di pagina
-scriviCredito(document.getElementById("credito-banner"), FOTO_BANNER);
+// Cambio di lingua: riscriviamo la ricetta e l'errore nella nuova lingua
+document.addEventListener("linguacambiata", function () {
+  if (!boxRicetta.hidden && risultati.length > 0) {
+    mostraRicetta(risultati[posizione], false);
+  }
+  if (erroreMostrato) {
+    boxErrore.textContent = t(erroreMostrato);
+  }
+});

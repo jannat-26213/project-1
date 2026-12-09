@@ -44,7 +44,11 @@ function applicaTema(tema) {
   if (bottone) {
     const scuro = tema === "scuro";
     bottone.setAttribute("aria-pressed", String(scuro));
-    bottone.setAttribute("aria-label", scuro ? "Attiva la modalità chiara" : "Attiva la modalità scura");
+    // t() arriva da js/lingue.js (caricato dopo): se non c'è ancora, usiamo l'italiano
+    const etichetta = typeof t === "function"
+      ? t(scuro ? "temaChiaro" : "temaScuro")
+      : (scuro ? "Attiva la modalità chiara" : "Attiva la modalità scura");
+    bottone.setAttribute("aria-label", etichetta);
   }
 }
 
@@ -59,5 +63,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const nuovo = temaAttuale() === "scuro" ? "chiaro" : "scuro";
     salvaTema(nuovo);
     applicaTema(nuovo);
+  });
+
+  // Cambio di lingua: l'etichetta del pulsante va tradotta
+  document.addEventListener("linguacambiata", function () {
+    applicaTema(temaAttuale());
   });
 });
