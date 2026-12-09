@@ -983,7 +983,12 @@ const RICETTE_DEMO = [
   {
     id: "pasta-ceci",
     emoji: "🥣",
-    foto: null,
+    foto: {
+      file: "img/ricette/pasta-ceci.jpg",
+      autore: "Alice Wiegand",
+      licenza: "CC BY-SA 4.0",
+      link: "https://commons.wikimedia.org/wiki/File:Pasta_e_ceci_(Anelli)_2.jpg"
+    },
     tempo: 25,
     diete: ["vegetariana", "vegana", "halal"],
     allergeni: ["glutine"],
