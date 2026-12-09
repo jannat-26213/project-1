@@ -157,24 +157,7 @@
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .copertina .go:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 34px rgba(200,50,26,.6); }
-.copertina .go:focus-visible,
-.copertina .ctl button:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
-
-.copertina .ctl {
-  position: absolute;
-  top: 16px; right: 16px;
-  display: flex; gap: 8px;
-}
-.copertina .ctl button {
-  font: 600 13px var(--sans);
-  color: var(--cream);
-  background: rgba(255,241,222,.12);
-  border: 1px solid rgba(255,241,222,.28);
-  border-radius: 999px;
-  padding: 8px 16px;
-  cursor: pointer;
-}
-.copertina .ctl button:hover { background: rgba(255,241,222,.22); }
+.copertina .go:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 
 /* ---------- animazione (parte con .run) ---------- */
 .copertina.run .glow       { animation: cop-glow 3.2s ease-in-out .2s forwards; }

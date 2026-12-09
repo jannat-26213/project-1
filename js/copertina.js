@@ -1,6 +1,5 @@
 /* =========================================================
-   Copertina animata: titolo lettera per lettera,
-   pulsanti "Rivedi" e "Salta"
+   Copertina animata: titolo lettera per lettera
    ========================================================= */
 
 // Divide il titolo in lettere per farle salire una alla volta.
@@ -42,19 +41,6 @@ document.addEventListener("linguacambiata", function () {
   document.querySelectorAll("[data-split]").forEach(dividiTitolo);
 });
 
-function rivediCopertina() {
-  copertina.classList.remove("done", "run");
-  void copertina.offsetWidth;          // riavvia le animazioni
-  copertina.classList.add("run");
-}
-
-function saltaCopertina() {
-  copertina.classList.add("done");
-}
-
-document.getElementById("rivedi").addEventListener("click", rivediCopertina);
-document.getElementById("salta").addEventListener("click", saltaCopertina);
-
 // Il pulsante "Trova la tua ricetta" porta al modulo e mette il cursore nel campo
 document.getElementById("vai-cerca").addEventListener("click", function (evento) {
   evento.preventDefault();
@@ -62,7 +48,7 @@ document.getElementById("vai-cerca").addEventListener("click", function (evento)
   document.getElementById("ingredienti").focus({ preventScroll: true });
 });
 
-// Rispetta chi preferisce meno movimento
+// Rispetta chi preferisce meno movimento: copertina subito completa
 if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  saltaCopertina();
+  copertina.classList.add("done");
 }
