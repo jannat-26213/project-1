@@ -63,14 +63,43 @@ function radice(parola) {
   return parola;
 }
 
+// Quante lettere bisogna cambiare per passare da una parola all'altra?
+// "chiken" → "chicken" = 1 (manca una "c"). Serve per perdonare i piccoli errori.
+function distanza(a, b) {
+  let riga = Array.from({ length: b.length + 1 }, function (_, j) { return j; });
+  for (let i = 1; i <= a.length; i++) {
+    const nuova = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const costo = a[i - 1] === b[j - 1] ? 0 : 1;
+      nuova[j] = Math.min(riga[j] + 1, nuova[j - 1] + 1, riga[j - 1] + costo);
+    }
+    riga = nuova;
+  }
+  return riga[b.length];
+}
+
+// Vero se una delle parole di "testo" comincia con "pezzo"
+// es. ("petto di poll", "poll") → vero; ("cipoll", "poll") → falso
+function iniziaUnaParola(testo, pezzo) {
+  return testo.split(/\s+/).some(function (parola) {
+    return parola.startsWith(pezzo);
+  });
+}
+
 // Vero se l'ingrediente scritto dall'utente corrisponde alla parola
 function corrisponde(ingrediente, parola) {
   const a = radice(normalizza(ingrediente));
   const b = radice(normalizza(parola));
   if (a === b) return true;
-  // "petto di pollo" contiene "poll"; "pomodorini" contiene "pomodor"
-  if (b.length >= 4 && a.includes(b)) return true;
-  if (a.length >= 4 && b.includes(a)) return true;
+  // "petto di pollo" contiene "poll"; "pomodorini" comincia con "pomodor".
+  // Solo all'inizio di una parola: "cipolla" NON contiene il pollo!
+  if (b.length >= 4 && iniziaUnaParola(a, b)) return true;
+  if (a.length >= 4 && iniziaUnaParola(b, a)) return true;
+  // Piccoli errori di battitura: 1 lettera sbagliata nelle parole lunghe
+  // (es. "chiken" = "chicken", "মুরগী" = "মুরগি"), 2 in quelle molto lunghe.
+  // Le parole corte devono essere esatte, sennò "pollo" e "polpo" sarebbero uguali.
+  const corta = Math.min(a.length, b.length);
+  if (corta >= 5 && distanza(a, b) <= (corta >= 8 ? 2 : 1)) return true;
   return false;
 }
 
@@ -96,14 +125,35 @@ function rispettaDieta(ricetta, dieta) {
   return ricetta.diete.includes(dieta);
 }
 
-// Quanti ingredienti dell'utente usa questa ricetta?
+// Ingredienti "principali" (carne, pesce, uova, legumi): sono quelli attorno
+// a cui si sceglie il piatto, quindi valgono di più degli altri.
+// Così con "pollo, pane" esce una ricetta con il pollo, non la bruschetta.
+const INGREDIENTI_PRINCIPALI = [
+  "pollo", "chicken", "মুরগি", "চিকেন",
+  "tonno", "tuna", "টুনা", "pesce", "fish", "মাছ",
+  "guanciale", "pancetta", "bacon", "pork", "বেকন",
+  "uova", "egg", "ডিম",
+  "ceci", "chickpea", "ছোলা", "কাবুলি",
+  "lenticchie", "lentil", "মসুর"
+];
+const PESO_PRINCIPALE = 3;   // un ingrediente principale vale 3 punti, gli altri 1
+
+function eIngredientePrincipale(ingrediente) {
+  return INGREDIENTI_PRINCIPALI.some(function (parola) {
+    return corrisponde(ingrediente, parola);
+  });
+}
+
+// Quanti punti fa questa ricetta con gli ingredienti dell'utente?
 function contaCorrispondenze(ricetta, ingredienti) {
   let punti = 0;
   for (const ingrediente of ingredienti) {
     const trovato = ricetta.parole.some(function (parola) {
       return corrisponde(ingrediente, parola);
     });
-    if (trovato) punti++;
+    if (trovato) {
+      punti += eIngredientePrincipale(ingrediente) ? PESO_PRINCIPALE : 1;
+    }
   }
   return punti;
 }
