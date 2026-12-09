@@ -1165,3 +1165,91 @@ textarea[aria-invalid="true"] {
     box-shadow: var(--ombra);
   }
 }
+
+/* =========================================================
+   Ricette con l'AI
+   ========================================================= */
+.cerca__testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 0.5em;
+}
+
+.cerca__testa h2 {
+  margin: 0;
+}
+
+.ai-bottone {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--testo);
+  background: var(--superficie-2);
+  border: 1px solid var(--bordo);
+  border-radius: var(--pillola);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.ai-bottone--attiva {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #7C3AED, #DB2777);
+  border-color: transparent;
+}
+
+.badge-demo--ai {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #7C3AED, #DB2777);
+}
+
+.badge--ai { background: #F3E8FF; color: #6B21A8; }
+:root[data-theme="dark"] .badge--ai { background: rgba(192, 132, 252, 0.16); color: #E9D5FF; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .badge--ai { background: rgba(192, 132, 252, 0.16); color: #E9D5FF; }
+}
+
+/* Casella "Ricorda la chiave" */
+.casella {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  margin: 10px 0 16px;
+  cursor: pointer;
+}
+
+.casella input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--arancione);
+}
+
+/* "Sto inventando 3 ricette…" */
+.caricamento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 320px;
+  padding: 32px 24px;
+  color: var(--testo-tenue);
+}
+
+.caricamento__padella {
+  font-size: 3.5rem;
+  animation: padella 1s ease-in-out infinite alternate;
+}
+
+@keyframes padella {
+  from { transform: rotate(-12deg) translateY(0); }
+  to   { transform: rotate(12deg) translateY(-8px); }
+}
+
+@media (hover: hover) {
+  .ai-bottone:hover { transform: translateY(-2px); }
+}

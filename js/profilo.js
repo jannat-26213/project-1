@@ -100,6 +100,8 @@ function testoRicetta(ricetta) {
     for (const lingua of LINGUE) {
       if (ricetta[lingua]) righe.push(...ricetta[lingua].ingredienti.map(normalizza));
     }
+    // Ricette dell'AI: un solo testo
+    if (ricetta.testo) righe.push(...ricetta.testo.ingredienti.map(normalizza));
     righe.push(...ricetta.parole.map(normalizza));
     const parole = new Set();
     for (const riga of righe) {

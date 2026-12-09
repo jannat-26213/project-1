@@ -87,7 +87,13 @@
 
       <!-- ===== Modulo di ricerca ===== -->
       <section class="scheda scheda--cerca" id="cerca" aria-labelledby="titolo-cerca">
-        <h2 id="titolo-cerca" data-testo="cercaTitolo">Cerca una ricetta</h2>
+        <div class="cerca__testa">
+          <h2 id="titolo-cerca" data-testo="cercaTitolo">Cerca una ricetta</h2>
+          <!-- Ricette con l'AI: si attiva scrivendo la propria chiave API (js/ai.js) -->
+          <button type="button" id="apri-ai" class="ai-bottone" aria-haspopup="dialog">
+            <span id="apri-ai-testo">✨ AI: spenta</span>
+          </button>
+        </div>
 
         <!-- Si vede solo se il profilo ha allergie, una dieta o ingredienti da evitare -->
         <div id="profilo-stato" class="profilo-stato" hidden>
@@ -166,6 +172,13 @@
           </div>
           <p class="vuoto__titolo" data-testo="vuotoTitolo">La tua ricetta apparirà qui</p>
           <p data-testo="vuotoTesto">Scrivi qualche ingrediente e premi “Trova ricetta”.</p>
+        </div>
+
+        <!-- Mentre l'AI scrive le ricette -->
+        <div id="caricamento" class="caricamento" hidden>
+          <div class="caricamento__padella" aria-hidden="true">🍳</div>
+          <p class="vuoto__titolo" data-testo="aiCaricamento">✨ Sto inventando 3 ricette per te…</p>
+          <p data-testo="aiCaricamentoTesto">Ci vogliono pochi secondi.</p>
         </div>
 
         <!-- La ricetta (nascosta finché non si cerca) -->
@@ -325,11 +338,38 @@
     </form>
   </dialog>
 
+  <!-- ===== Ricette AI (finestra) ===== -->
+  <dialog id="finestra-ai" class="profilo" aria-labelledby="ai-titolo">
+    <form id="modulo-ai" class="profilo__modulo" method="dialog">
+      <div class="profilo__testa">
+        <h2 id="ai-titolo" data-testo="aiTitolo">✨ Ricette con l'AI</h2>
+        <button type="button" id="chiudi-ai" class="profilo__chiudi" aria-label="Chiudi" data-testo-aria-label="profiloChiudi">✕</button>
+      </div>
+      <p class="profilo__intro" data-testo="aiIntro">Con una chiave API di Claude (Anthropic) l'app inventa ricette nuove ogni volta, con quello che hai, rispettando la dieta e le allergie del tuo profilo.</p>
+
+      <label for="chiave-ai" class="etichetta-campo" data-testo="aiChiave">Chiave API di Claude</label>
+      <input type="password" id="chiave-ai" class="campo-testo" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+      <label class="casella">
+        <input type="checkbox" id="ricorda-ai">
+        <span data-testo="aiRicorda">Ricorda la chiave su questo dispositivo</span>
+      </label>
+      <p id="errore-ai" class="errore" role="alert" hidden></p>
+
+      <p class="profilo__nota" data-testo="aiNota">🔒 La chiave resta nel tuo browser e viene inviata solo ad Anthropic. Non scriverla mai nei file del progetto. Ogni ricerca costa qualche centesimo.</p>
+
+      <div class="profilo__azioni">
+        <button type="submit" class="bottone" data-testo="aiSalva">Attiva l'AI</button>
+        <button type="button" id="spegni-ai" class="bottone bottone--secondario" data-testo="aiSpegni">Spegni e cancella la chiave</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- Prima i dati delle ricette e i testi, poi la logica -->
   <script src="js/ricette-demo.js"></script>
   <script src="js/lingue.js"></script>
   <script src="js/app.js"></script>
   <script src="js/profilo.js"></script>
+  <script src="js/ai.js"></script>
   <script src="js/copertina.js"></script>
   <script src="js/voce.js"></script>
 </body>
