@@ -4,6 +4,8 @@
    Per ora l'app è in MODALITÀ DEMO: cerca la ricetta più
    adatta tra quelle in js/ricette-demo.js.
    I testi nelle 3 lingue arrivano da js/lingue.js (funzione t).
+   Il profilo (allergie, dieta, ingredienti da evitare) è in
+   js/profilo.js (funzione rispettaProfilo).
    Più avanti qui collegheremo l'AI (js/ai.js).
    ========================================================= */
 
@@ -31,6 +33,8 @@ const bottoneAltraIdea = document.getElementById("altra-idea");
 let risultati = [];
 let posizione = 0;
 let ingredientiUtente = [];
+// Ingredienti scritti ma vietati dal profilo (es. "uova" per chi è allergico)
+let ingredientiVietati = [];
 
 // Chiave del messaggio di errore mostrato (per tradurlo se cambia la lingua)
 let erroreMostrato = null;
@@ -158,10 +162,11 @@ function contaCorrispondenze(ricetta, ingredienti) {
   return punti;
 }
 
-// Restituisce le ricette ordinate dalla più adatta alla meno adatta
+// Restituisce le ricette ordinate dalla più adatta alla meno adatta.
+// Le ricette che non vanno bene per il profilo (allergie!) non entrano mai.
 function cercaRicette(ingredienti, dieta) {
   return RICETTE_DEMO
-    .filter(function (ricetta) { return rispettaDieta(ricetta, dieta); })
+    .filter(function (ricetta) { return rispettaDieta(ricetta, dieta) && rispettaProfilo(ricetta); })
     .map(function (ricetta) {
       return { ricetta: ricetta, punti: contaCorrispondenze(ricetta, ingredienti) };
     })
@@ -223,13 +228,16 @@ function mostraRicetta(risultato, animazione = true) {
   // Nome, ingredienti e passaggi nella lingua scelta
   const testo = ricetta[linguaAttuale] || ricetta.it;
 
-  // Avviso se la ricetta non usa nessuno degli ingredienti scritti
-  if (risultato.punti === 0) {
-    elAvviso.textContent = t("avvisoNessuna");
-    elAvviso.hidden = false;
-  } else {
-    elAvviso.hidden = true;
+  // Avvisi: ingredienti vietati dal profilo, oppure nessun ingrediente usato
+  const avvisi = [];
+  if (ingredientiVietati.length > 0) {
+    avvisi.push(t("avvisoProfilo", ingredientiVietati.join(", ")));
   }
+  if (risultato.punti === 0) {
+    avvisi.push(t("avvisoNessuna"));
+  }
+  elAvviso.textContent = avvisi.join(" ");
+  elAvviso.hidden = avvisi.length === 0;
 
   mostraFoto(ricetta, testo.nome);
   elTempo.textContent = "⏱️ " + t("minuti", ricetta.tempo);
@@ -240,7 +248,11 @@ function mostraRicetta(risultato, animazione = true) {
   for (const dieta of ricetta.diete) {
     elEtichette.appendChild(creaElemento("li", t(CHIAVI_DIETE[dieta]), "badge badge--" + dieta));
   }
-  elEtichette.hidden = ricetta.diete.length === 0;
+  // Badge in più: la ricetta è stata controllata con il profilo
+  if (profiloAttivo()) {
+    elEtichette.appendChild(creaElemento("li", t("adattaProfilo"), "badge badge--profilo"));
+  }
+  elEtichette.hidden = elEtichette.children.length === 0;
 
   // Ingredienti: ✓ per quelli che l'utente ha già
   elIngredienti.replaceChildren();
@@ -306,19 +318,36 @@ function scorriAlRisultato() {
 // Cerca con gli ingredienti e la dieta scelti ADESSO e mostra la prima ricetta.
 // Restituisce false se il campo ingredienti è vuoto.
 function eseguiRicerca() {
-  ingredientiUtente = leggiIngredienti(campoIngredienti.value);
-  if (ingredientiUtente.length === 0) {
+  const scritti = leggiIngredienti(campoIngredienti.value);
+  if (scritti.length === 0) {
     mostraErrore("erroreVuoto");
     return false;
   }
   nascondiErrore();
 
+  // Gli ingredienti vietati dal profilo non contano nella ricerca
+  ingredientiVietati = scritti.filter(vietatoDalProfilo);
+  ingredientiUtente = scritti.filter(function (i) { return !ingredientiVietati.includes(i); });
+
   const dieta = modulo.querySelector('input[name="dieta"]:checked').value;
   risultati = cercaRicette(ingredientiUtente, dieta);
   posizione = 0;
 
+  // Nessuna ricetta va bene per il profilo e la dieta scelti
+  if (risultati.length === 0) {
+    boxRicetta.hidden = true;
+    boxVuoto.hidden = false;
+    mostraErrore("erroreProfilo", false);
+    return false;
+  }
+
   mostraRicetta(risultati[posizione]);
   return true;
+}
+
+// Vero se sullo schermo c'è una ricerca da rifare (ricetta o "nessuna ricetta")
+function ricercaInCorso() {
+  return !boxRicetta.hidden || erroreMostrato === "erroreProfilo";
 }
 
 modulo.addEventListener("submit", function (evento) {
@@ -333,7 +362,7 @@ modulo.addEventListener("submit", function (evento) {
 // una ricetta che non rispetta la nuova dieta.
 modulo.querySelectorAll('input[name="dieta"]').forEach(function (filtro) {
   filtro.addEventListener("change", function () {
-    if (!boxRicetta.hidden) {
+    if (ricercaInCorso()) {
       eseguiRicerca();
     }
   });
@@ -370,5 +399,13 @@ document.addEventListener("linguacambiata", function () {
   }
   if (erroreMostrato) {
     boxErrore.textContent = t(erroreMostrato);
+  }
+});
+
+// Il profilo è cambiato (js/profilo.js): rifacciamo la ricerca, così
+// non resta sullo schermo una ricetta con un ingrediente vietato
+document.addEventListener("profilocambiato", function () {
+  if (ricercaInCorso()) {
+    eseguiRicerca();
   }
 });

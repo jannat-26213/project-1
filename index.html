@@ -31,6 +31,14 @@
       <div class="intestazione__azioni">
         <span class="badge-demo" data-testo="demo" data-testo-title="demoInfo" title="Per ora l'app usa ricette di esempio, senza AI">Modalità demo</span>
 
+        <!-- Il mio profilo: allergie e dieta (js/profilo.js) -->
+        <button type="button" id="apri-profilo" class="bottone-profilo" aria-haspopup="dialog" aria-label="Apri il mio profilo: allergie e dieta" data-testo-aria-label="profiloApri"
+                title="Apri il mio profilo: allergie e dieta" data-testo-title="profiloApri">
+          <span class="bottone-profilo__icona" aria-hidden="true">👤</span>
+          <span class="bottone-profilo__testo" data-testo="profiloBreve">Profilo</span>
+          <span id="profilo-pallino" class="bottone-profilo__pallino" hidden></span>
+        </button>
+
         <!-- Scelta della lingua -->
         <div class="lingue" role="group" aria-label="Lingua" data-testo-aria-label="lingua">
           <button type="button" class="lingue__bottone" data-lingua="it" lang="it" title="Italiano" aria-pressed="true">IT</button>
@@ -85,6 +93,13 @@
       <!-- ===== Modulo di ricerca ===== -->
       <section class="scheda scheda--cerca" id="cerca" aria-labelledby="titolo-cerca">
         <h2 id="titolo-cerca" data-testo="cercaTitolo">Cerca una ricetta</h2>
+
+        <!-- Si vede solo se il profilo ha allergie, una dieta o ingredienti da evitare -->
+        <div id="profilo-stato" class="profilo-stato" hidden>
+          <span class="profilo-stato__icona" aria-hidden="true">🛡️</span>
+          <span id="profilo-stato-testo" class="profilo-stato__testo"></span>
+          <button type="button" id="modifica-profilo" class="profilo-stato__modifica" data-testo="profiloModifica">Modifica</button>
+        </div>
 
         <form id="modulo-ricerca" novalidate>
           <label for="ingredienti" class="etichetta-campo" data-testo="domandaIngredienti">Che ingredienti hai?</label>
@@ -218,10 +233,102 @@
     </div>
   </footer>
 
+  <!-- ===== Il mio profilo (finestra) ===== -->
+  <dialog id="profilo" class="profilo" aria-labelledby="profilo-titolo">
+    <form id="modulo-profilo" class="profilo__modulo" method="dialog">
+      <div class="profilo__testa">
+        <h2 id="profilo-titolo" data-testo="profilo" data-emoji="👤">👤 Il mio profilo</h2>
+        <button type="button" id="chiudi-profilo" class="profilo__chiudi" aria-label="Chiudi" data-testo-aria-label="profiloChiudi">✕</button>
+      </div>
+      <p class="profilo__intro" data-testo="profiloIntro">Dicci cosa non puoi mangiare: queste ricette non ti verranno mai proposte.</p>
+
+      <fieldset class="gruppo-filtri">
+        <legend class="etichetta-campo" data-testo="profiloDieta">La mia dieta</legend>
+        <div class="filtri">
+            <label class="filtro">
+              <input type="radio" name="dieta-profilo" value="qualsiasi" checked>
+              <span data-testo="dietaQualsiasi" data-emoji="🍽️">🍽️ Qualsiasi</span>
+            </label>
+            <label class="filtro">
+              <input type="radio" name="dieta-profilo" value="vegetariana">
+              <span data-testo="dietaVegetariana" data-emoji="🥕">🥕 Vegetariana</span>
+            </label>
+            <label class="filtro">
+              <input type="radio" name="dieta-profilo" value="vegana">
+              <span data-testo="dietaVegana" data-emoji="🌱">🌱 Vegana</span>
+            </label>
+            <label class="filtro">
+              <input type="radio" name="dieta-profilo" value="halal">
+              <span data-testo="dietaHalal" data-emoji="☪️">☪️ Halal</span>
+            </label>
+            <label class="filtro">
+              <input type="radio" name="dieta-profilo" value="senza-glutine">
+              <span data-testo="dietaSenzaGlutine" data-emoji="🌾">🌾 Senza glutine</span>
+            </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="gruppo-filtri">
+        <legend class="etichetta-campo" data-testo="profiloAllergie">Allergie e intolleranze</legend>
+        <div class="filtri filtri--allergeni">
+            <label class="filtro">
+              <input type="checkbox" name="allergeni" value="glutine">
+              <span data-testo="allergeneGlutine" data-emoji="🌾">🌾 Glutine</span>
+            </label>
+            <label class="filtro">
+              <input type="checkbox" name="allergeni" value="latte">
+              <span data-testo="allergeneLatte" data-emoji="🥛">🥛 Latte e latticini</span>
+            </label>
+            <label class="filtro">
+              <input type="checkbox" name="allergeni" value="uova">
+              <span data-testo="allergeneUova" data-emoji="🥚">🥚 Uova</span>
+            </label>
+            <label class="filtro">
+              <input type="checkbox" name="allergeni" value="pesce">
+              <span data-testo="allergenePesce" data-emoji="🐟">🐟 Pesce</span>
+            </label>
+            <label class="filtro">
+              <input type="checkbox" name="allergeni" value="crostacei">
+              <span data-testo="allergeneCrostacei" data-emoji="🦐">🦐 Crostacei</span>
+            </label>
+            <label class="filtro">
+              <input type="checkbox" name="allergeni" value="frutta-guscio">
+              <span data-testo="allergeneFruttaGuscio" data-emoji="🌰">🌰 Frutta a guscio</span>
+            </label>
+            <label class="filtro">
+              <input type="checkbox" name="allergeni" value="arachidi">
+              <span data-testo="allergeneArachidi" data-emoji="🥜">🥜 Arachidi</span>
+            </label>
+            <label class="filtro">
+              <input type="checkbox" name="allergeni" value="soia">
+              <span data-testo="allergeneSoia" data-emoji="🫘">🫘 Soia</span>
+            </label>
+            <label class="filtro">
+              <input type="checkbox" name="allergeni" value="sesamo">
+              <span data-testo="allergeneSesamo" data-emoji="🥯">🥯 Sesamo</span>
+            </label>
+        </div>
+      </fieldset>
+
+      <label for="evita" class="etichetta-campo" data-testo="profiloEvita">Altri ingredienti che non mangi</label>
+      <input type="text" id="evita" class="campo-testo" autocomplete="off"
+             placeholder="es. melanzane, funghi" data-testo-placeholder="profiloEvitaSegnaposto">
+      <p class="aiuto" data-testo="profiloEvitaAiuto">Separali con una virgola. Puoi scriverli in italiano, inglese o bengalese.</p>
+
+      <p class="profilo__nota" data-testo="profiloNota">⚠️ Il profilo è salvato solo su questo dispositivo. Controlla sempre le etichette: questa app non sostituisce il parere del medico.</p>
+
+      <div class="profilo__azioni">
+        <button type="submit" class="bottone" data-testo="profiloSalva">Salva</button>
+        <button type="button" id="cancella-profilo" class="bottone bottone--secondario" data-testo="profiloCancella">Cancella tutto</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- Prima i dati delle ricette e i testi, poi la logica -->
   <script src="js/ricette-demo.js"></script>
   <script src="js/lingue.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/profilo.js"></script>
   <script src="js/copertina.js"></script>
   <script src="js/voce.js"></script>
 </body>
