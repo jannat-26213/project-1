@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosa cucino oggi?</title>
+  <meta name="description" content="Scrivi gli ingredienti che hai in casa e ricevi una ricetta con passaggi semplici.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+
+  <!-- Font: Poppins da Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Intestazione ===== -->
+  <header class="intestazione">
+    <div class="contenitore intestazione__riga">
+      <a href="index.html" class="logo">
+        <span class="logo__icona" aria-hidden="true">🍳</span>
+        Cosa cucino oggi?
+      </a>
+      <span class="badge-demo" title="Per ora l'app usa ricette di esempio, senza AI">Modalità demo</span>
+    </div>
+  </header>
+
+  <main class="contenitore">
+
+    <!-- ===== Presentazione ===== -->
+    <section class="presentazione">
+      <h1>Cosa cucino oggi?</h1>
+      <p>Scrivi gli ingredienti che hai in casa: ti proponiamo una ricetta con passaggi semplici.</p>
+    </section>
+
+    <div class="griglia">
+
+      <!-- ===== Modulo di ricerca ===== -->
+      <section class="scheda" aria-labelledby="titolo-cerca">
+        <h2 id="titolo-cerca">Cerca una ricetta</h2>
+
+        <form id="modulo-ricerca" novalidate>
+          <label for="ingredienti" class="etichetta-campo">Che ingredienti hai?</label>
+          <textarea id="ingredienti" name="ingredienti" rows="3"
+                    placeholder="es. uova, zucchine, pomodori"></textarea>
+          <p class="aiuto">Separa gli ingredienti con una virgola.</p>
+
+          <!-- Suggerimenti rapidi: cliccando si aggiunge l'ingrediente -->
+          <div class="suggerimenti" aria-label="Ingredienti suggeriti">
+            <button type="button" class="chip" data-ingrediente="uova">🥚 uova</button>
+            <button type="button" class="chip" data-ingrediente="pasta">🍝 pasta</button>
+            <button type="button" class="chip" data-ingrediente="pomodori">🍅 pomodori</button>
+            <button type="button" class="chip" data-ingrediente="zucchine">🥒 zucchine</button>
+            <button type="button" class="chip" data-ingrediente="ceci">🫘 ceci</button>
+            <button type="button" class="chip" data-ingrediente="pollo">🍗 pollo</button>
+          </div>
+
+          <fieldset class="gruppo-filtri">
+            <legend class="etichetta-campo">Dieta</legend>
+            <div class="filtri">
+              <label class="filtro">
+                <input type="radio" name="dieta" value="qualsiasi" checked>
+                <span>Qualsiasi</span>
+              </label>
+              <label class="filtro">
+                <input type="radio" name="dieta" value="vegetariana">
+                <span>🥕 Vegetariana</span>
+              </label>
+              <label class="filtro">
+                <input type="radio" name="dieta" value="vegana">
+                <span>🌱 Vegana</span>
+              </label>
+              <label class="filtro">
+                <input type="radio" name="dieta" value="halal">
+                <span>☪️ Halal</span>
+              </label>
+              <label class="filtro">
+                <input type="radio" name="dieta" value="senza-glutine">
+                <span>🌾 Senza glutine</span>
+              </label>
+              <label class="filtro">
+                <input type="radio" name="dieta" value="veloce">
+                <span>⚡ Veloce (meno di 15 min)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p id="errore" class="errore" role="alert" hidden></p>
+
+          <button type="submit" class="bottone">Trova ricetta</button>
+        </form>
+      </section>
+
+      <!-- ===== Risultato ===== -->
+      <section id="risultato" class="scheda risultato" aria-live="polite" aria-label="Ricetta proposta">
+
+        <!-- Messaggio iniziale, prima della ricerca -->
+        <div id="vuoto" class="vuoto">
+          <span class="vuoto__icona" aria-hidden="true">🥕</span>
+          <p>La tua ricetta apparirà qui.</p>
+        </div>
+
+        <!-- La ricetta (nascosta finché non si cerca) -->
+        <article id="ricetta" hidden>
+          <div id="ricetta-emoji" class="ricetta__immagine" aria-hidden="true"></div>
+          <p id="ricetta-avviso" class="avviso" hidden></p>
+          <h2 id="ricetta-nome" class="ricetta__nome"></h2>
+          <ul id="ricetta-etichette" class="etichette"></ul>
+
+          <h3>Ingredienti</h3>
+          <ul id="ricetta-ingredienti" class="lista-ingredienti"></ul>
+          <p id="ricetta-legenda" class="legenda" hidden>✓ = ingredienti che hai già</p>
+
+          <h3>Passaggi</h3>
+          <ol id="ricetta-passaggi" class="lista-passaggi"></ol>
+
+          <button type="button" id="altra-idea" class="bottone bottone--secondario">Un'altra idea</button>
+        </article>
+      </section>
+
+    </div>
+
+    <!-- ===== Come funziona ===== -->
+    <section class="info" aria-labelledby="titolo-info">
+      <h2 id="titolo-info">Come funziona</h2>
+      <ol class="passi-info">
+        <li><span aria-hidden="true">✍️</span> Scrivi gli ingredienti che hai in casa.</li>
+        <li><span aria-hidden="true">🥗</span> Scegli la tua dieta.</li>
+        <li><span aria-hidden="true">👩‍🍳</span> Segui i passaggi e buon appetito!</li>
+      </ol>
+      <p class="nota">Per ora l'app usa ricette di esempio (modalità demo). Presto le ricette saranno create dall'intelligenza artificiale.</p>
+    </section>
+
+  </main>
+
+  <footer class="piede">
+    <div class="contenitore">
+      <p>Cosa cucino oggi? · Progetto scolastico 2026</p>
+    </div>
+  </footer>
+
+  <!-- Prima i dati delle ricette, poi la logica -->
+  <script src="js/ricette-demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

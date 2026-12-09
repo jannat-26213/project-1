@@ -1,0 +1,519 @@
+/* =========================================================
+   Cosa cucino oggi? – Stile "fresco e moderno"
+   ========================================================= */
+
+/* ----- Colori e misure (variabili) ----- */
+:root {
+  --verde: #2E9E6B;          /* colore principale (decorazioni, bordi) */
+  --verde-scuro: #23805A;    /* per testo e pulsanti: più leggibile su bianco */
+  --verde-chiaro: #E6F4EE;   /* sfondi leggeri */
+  --bianco: #FFFFFF;
+  --grigio-chiaro: #F5F7F6;
+  --grigio-bordo: #DDE3E0;
+  --grigio-testo: #5F6B66;
+  --testo: #2B2B2B;
+  --rosso: #C0392B;
+  --rosso-chiaro: #FDECEA;
+  --giallo-chiaro: #FFF6E0;
+
+  --raggio: 16px;
+  --raggio-piccolo: 999px;   /* per forme a "pillola" */
+  --ombra: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ----- Base ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--testo);
+  background: var(--grigio-chiaro);
+}
+
+/* Gli elementi con l'attributo "hidden" restano sempre nascosti */
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  margin: 0 0 0.5em;
+}
+
+a {
+  color: var(--verde-scuro);
+}
+
+/* Contorno ben visibile quando si naviga con la tastiera */
+:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
+
+.contenitore {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ----- Intestazione ----- */
+.intestazione {
+  background: var(--bianco);
+  border-bottom: 1px solid var(--grigio-bordo);
+}
+
+.intestazione__riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--testo);
+  text-decoration: none;
+}
+
+.logo__icona {
+  font-size: 1.6rem;
+}
+
+.badge-demo {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--verde-scuro);
+  background: var(--verde-chiaro);
+  padding: 4px 12px;
+  border-radius: var(--raggio-piccolo);
+  white-space: nowrap;
+}
+
+/* ----- Presentazione ----- */
+.presentazione {
+  text-align: center;
+  padding: 40px 0 24px;
+}
+
+.presentazione h1 {
+  font-size: 2rem;
+}
+
+.presentazione p {
+  color: var(--grigio-testo);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ----- Griglia: una colonna su telefono, due su computer ----- */
+.griglia {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ----- Schede bianche ----- */
+.scheda {
+  background: var(--bianco);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  padding: 24px;
+}
+
+.scheda h2 {
+  font-size: 1.3rem;
+}
+
+/* ----- Modulo di ricerca ----- */
+.etichetta-campo {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--testo);
+  padding: 12px 14px;
+  border: 2px solid var(--grigio-bordo);
+  border-radius: 12px;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--verde);
+}
+
+textarea[aria-invalid="true"] {
+  border-color: var(--rosso);
+}
+
+.aiuto {
+  font-size: 0.85rem;
+  color: var(--grigio-testo);
+  margin: 6px 0 12px;
+}
+
+/* Suggerimenti rapidi */
+.suggerimenti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--testo);
+  background: var(--grigio-chiaro);
+  border: 1px solid var(--grigio-bordo);
+  border-radius: var(--raggio-piccolo);
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.chip:hover {
+  background: var(--verde-chiaro);
+  border-color: var(--verde);
+}
+
+/* Filtri dieta: pulsanti a "pillola" */
+.gruppo-filtri {
+  border: 0;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.filtri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtro {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Il pallino del radio è nascosto, ma resta usabile con la tastiera */
+.filtro input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.filtro span {
+  display: inline-block;
+  font-size: 0.9rem;
+  padding: 6px 14px;
+  border: 2px solid var(--grigio-bordo);
+  border-radius: var(--raggio-piccolo);
+  background: var(--bianco);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.filtro:hover span {
+  border-color: var(--verde);
+}
+
+.filtro input:checked + span {
+  background: var(--verde-scuro);
+  border-color: var(--verde-scuro);
+  color: var(--bianco);
+  font-weight: 500;
+}
+
+.filtro input:focus-visible + span {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
+
+/* Messaggio di errore */
+.errore {
+  color: var(--rosso);
+  background: var(--rosso-chiaro);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  margin: 0 0 16px;
+}
+
+/* ----- Pulsanti ----- */
+.bottone {
+  display: inline-block;
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--bianco);
+  background: var(--verde-scuro);
+  border: 2px solid var(--verde-scuro);
+  border-radius: 12px;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.bottone:hover {
+  background: #1B6B4A;
+}
+
+.bottone:active {
+  transform: scale(0.98);
+}
+
+.bottone--secondario {
+  color: var(--verde-scuro);
+  background: var(--bianco);
+  margin-top: 24px;
+}
+
+.bottone--secondario:hover {
+  background: var(--verde-chiaro);
+}
+
+/* ----- Risultato ----- */
+.vuoto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 240px;
+  color: var(--grigio-testo);
+}
+
+.vuoto__icona {
+  font-size: 3rem;
+}
+
+.ricetta__immagine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 160px;
+  font-size: 5rem;
+  background: var(--verde-chiaro);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.ricetta__nome {
+  font-size: 1.6rem;
+}
+
+.avviso {
+  font-size: 0.9rem;
+  background: var(--giallo-chiaro);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+
+/* Etichette: tempo e diete */
+.etichette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.etichette li {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--verde-scuro);
+  background: var(--verde-chiaro);
+  padding: 3px 12px;
+  border-radius: var(--raggio-piccolo);
+}
+
+.risultato h3 {
+  font-size: 1.05rem;
+  margin-top: 20px;
+}
+
+/* Ingredienti: un pallino, oppure ✓ se l'utente ce l'ha */
+.lista-ingredienti {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-ingredienti li {
+  padding: 6px 0 6px 28px;
+  border-bottom: 1px solid var(--grigio-chiaro);
+  position: relative;
+}
+
+.lista-ingredienti li::before {
+  content: "•";
+  position: absolute;
+  left: 8px;
+  color: var(--grigio-testo);
+}
+
+.lista-ingredienti li.ce-l-hai::before {
+  content: "✓";
+  left: 4px;
+  color: var(--verde-scuro);
+  font-weight: 700;
+}
+
+.lista-ingredienti li.ce-l-hai {
+  font-weight: 500;
+}
+
+.legenda {
+  font-size: 0.8rem;
+  color: var(--grigio-testo);
+  margin: 8px 0 0;
+}
+
+/* Passaggi numerati con cerchio verde */
+.lista-passaggi {
+  list-style: none;
+  counter-reset: passo;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-passaggi li {
+  counter-increment: passo;
+  position: relative;
+  padding: 0 0 14px 44px;
+  min-height: 32px;
+}
+
+.lista-passaggi li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bianco);
+  background: var(--verde-scuro);
+  border-radius: 50%;
+}
+
+/* Piccola animazione quando appare una ricetta */
+.appare {
+  animation: appare 0.35s ease-out;
+}
+
+@keyframes appare {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- Come funziona ----- */
+.info {
+  text-align: center;
+  padding: 48px 0 24px;
+}
+
+.passi-info {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.passi-info li {
+  background: var(--bianco);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  padding: 16px;
+}
+
+.passi-info span {
+  font-size: 1.4rem;
+  margin-right: 6px;
+}
+
+.nota {
+  font-size: 0.9rem;
+  color: var(--grigio-testo);
+}
+
+/* ----- Piè di pagina ----- */
+.piede {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--grigio-testo);
+  padding: 24px 0 32px;
+}
+
+/* =========================================================
+   Computer e tablet grandi (da 900px in su)
+   ========================================================= */
+@media (min-width: 900px) {
+  .presentazione {
+    padding: 56px 0 32px;
+  }
+
+  .presentazione h1 {
+    font-size: 2.6rem;
+  }
+
+  /* Modulo a sinistra, risultato a destra */
+  .griglia {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .griglia > .scheda {
+    flex: 1;
+  }
+
+  /* Il modulo resta visibile mentre si scorre la ricetta */
+  .griglia > .scheda:first-child {
+    position: sticky;
+    top: 24px;
+  }
+
+  .passi-info {
+    flex-direction: row;
+  }
+
+  .passi-info li {
+    flex: 1;
+  }
+}
+
+/* Niente animazioni per chi le ha disattivate nel sistema */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
