@@ -37,6 +37,8 @@ let posizione = 0;
 let ingredientiUtente = [];
 // Ingredienti scritti ma vietati dal profilo (es. "uova" per chi è allergico)
 let ingredientiVietati = [];
+// Se l'AI non ha funzionato: nome del messaggio da mostrare sopra la ricetta demo
+let avvisoAI = null;
 
 // Ricette viste di recente (le ultime prima). A parità di punti
 // proponiamo prima quelle NON viste, così non esce sempre la stessa.
@@ -261,10 +263,14 @@ elFoto.addEventListener("error", function () {
 function mostraRicetta(risultato, animazione = true) {
   const ricetta = risultato.ricetta;
   // Nome, ingredienti e passaggi nella lingua scelta
-  const testo = ricetta[linguaAttuale] || ricetta.it;
+  // (le ricette dell'AI hanno un solo testo, nella lingua della ricerca)
+  const testo = ricetta[linguaAttuale] || ricetta.testo || ricetta.it;
 
   // Avvisi: ingredienti vietati dal profilo, oppure nessun ingrediente usato
   const avvisi = [];
+  if (avvisoAI) {
+    avvisi.push(t("avvisoDemoDopoErrore", t(avvisoAI)));
+  }
   if (ingredientiVietati.length > 0) {
     avvisi.push(t("avvisoProfilo", ingredientiVietati.join(", ")));
   }
@@ -282,6 +288,10 @@ function mostraRicetta(risultato, animazione = true) {
   elEtichette.replaceChildren();
   for (const dieta of ricetta.diete) {
     elEtichette.appendChild(creaElemento("li", t(CHIAVI_DIETE[dieta]), "badge badge--" + dieta));
+  }
+  // Badge in più: ricetta inventata dall'AI
+  if (ricetta.ai) {
+    elEtichette.appendChild(creaElemento("li", t("aiBadge"), "badge badge--ai"));
   }
   // Badge in più: la ricetta è stata controllata con il profilo
   if (profiloAttivo()) {
@@ -312,7 +322,7 @@ function mostraRicetta(risultato, animazione = true) {
   // Il pulsante "Un'altra idea" serve solo se ci sono altre ricette
   bottoneAltraIdea.hidden = risultati.length < 2;
   mostraVarianti();
-  segnaComeVista(ricetta.id);
+  if (!ricetta.ai) segnaComeVista(ricetta.id);
 
   // Mostra la ricetta con una piccola animazione
   boxVuoto.hidden = true;
@@ -331,7 +341,7 @@ function mostraVarianti() {
   risultati.forEach(function (risultato, indice) {
     if (indice === posizione || risultato.punti === 0) return;
     const ricetta = risultato.ricetta;
-    const testo = ricetta[linguaAttuale] || ricetta.it;
+    const testo = ricetta[linguaAttuale] || ricetta.testo || ricetta.it;
 
     const bottone = document.createElement("button");
     bottone.type = "button";
@@ -406,6 +416,20 @@ function eseguiRicerca() {
   ingredientiUtente = scritti.filter(function (i) { return !ingredientiVietati.includes(i); });
 
   const dieta = modulo.querySelector('input[name="dieta"]:checked').value;
+
+  // Con la chiave API: ricette nuove dall'AI (js/ai.js). La risposta arriva
+  // dopo qualche secondo; intanto si vede "Sto inventando...".
+  if (typeof aiAttiva === "function" && aiAttiva()) {
+    cercaConAI(ingredientiUtente, dieta);
+    return true;
+  }
+  return mostraRisultatiDemo(dieta, null);
+}
+
+// Ricerca tra le ricette demo. chiaveAvviso: errore dell'AI da mostrare
+// sopra la ricetta (null se stiamo usando la demo e basta)
+function mostraRisultatiDemo(dieta, chiaveAvviso) {
+  avvisoAI = chiaveAvviso;
   risultati = cercaRicette(ingredientiUtente, dieta);
   posizione = 0;
 
@@ -423,7 +447,8 @@ function eseguiRicerca() {
 
 // Vero se sullo schermo c'è una ricerca da rifare (ricetta o "nessuna ricetta")
 function ricercaInCorso() {
-  return !boxRicetta.hidden || erroreMostrato === "erroreProfilo";
+  return !boxRicetta.hidden || erroreMostrato === "erroreProfilo" ||
+    !document.getElementById("caricamento").hidden;
 }
 
 modulo.addEventListener("submit", function (evento) {
