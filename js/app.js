@@ -13,7 +13,11 @@ const boxErrore = document.getElementById("errore");
 const sezioneRisultato = document.getElementById("risultato");
 const boxVuoto = document.getElementById("vuoto");
 const boxRicetta = document.getElementById("ricetta");
+const elFigura = document.getElementById("ricetta-figura");
+const elFoto = document.getElementById("ricetta-foto");
 const elEmoji = document.getElementById("ricetta-emoji");
+const elTempo = document.getElementById("ricetta-tempo");
+const elCredito = document.getElementById("ricetta-credito");
 const elAvviso = document.getElementById("ricetta-avviso");
 const elNome = document.getElementById("ricetta-nome");
 const elEtichette = document.getElementById("ricetta-etichette");
@@ -128,6 +132,39 @@ function creaElemento(tag, testo, classe) {
   return el;
 }
 
+// Scrive "Foto: Autore · Licenza" con il link alla pagina della foto.
+// Le foto vengono da Wikimedia Commons: la licenza chiede di citare l'autore.
+function scriviCredito(elemento, foto) {
+  elemento.replaceChildren();
+  if (!foto) return;
+  const link = creaElemento("a", foto.autore);
+  link.href = foto.link;
+  link.target = "_blank";
+  link.rel = "noopener";
+  elemento.append("Foto: ", link, " · " + foto.licenza);
+}
+
+// Mostra la foto del piatto; se manca o non si carica, mostra l'emoji
+function mostraFoto(ricetta) {
+  elEmoji.textContent = ricetta.emoji;
+  if (ricetta.foto) {
+    elFigura.classList.remove("senza-foto");
+    elFoto.src = ricetta.foto.file;
+    elFoto.alt = "Foto del piatto: " + ricetta.nome;
+    scriviCredito(elCredito, ricetta.foto);
+  } else {
+    elFigura.classList.add("senza-foto");
+    elFoto.removeAttribute("src");
+    elFoto.alt = "";
+    scriviCredito(elCredito, null);
+  }
+}
+
+elFoto.addEventListener("error", function () {
+  elFigura.classList.add("senza-foto");
+  scriviCredito(elCredito, null);
+});
+
 function mostraRicetta(risultato) {
   const ricetta = risultato.ricetta;
 
@@ -139,15 +176,16 @@ function mostraRicetta(risultato) {
     elAvviso.hidden = true;
   }
 
-  elEmoji.textContent = ricetta.emoji;
+  mostraFoto(ricetta);
+  elTempo.textContent = "⏱️ " + ricetta.tempo + " minuti";
   elNome.textContent = ricetta.nome;
 
-  // Etichette: tempo + diete
+  // Badge colorati delle diete (es. classe "badge badge--vegana")
   elEtichette.replaceChildren();
-  elEtichette.appendChild(creaElemento("li", "⏱️ " + ricetta.tempo + " minuti"));
   for (const dieta of ricetta.diete) {
-    elEtichette.appendChild(creaElemento("li", NOMI_DIETE[dieta]));
+    elEtichette.appendChild(creaElemento("li", NOMI_DIETE[dieta], "badge badge--" + dieta));
   }
+  elEtichette.hidden = ricetta.diete.length === 0;
 
   // Ingredienti: ✓ per quelli che l'utente ha già
   elIngredienti.replaceChildren();
@@ -263,3 +301,6 @@ document.querySelectorAll(".chip").forEach(function (chip) {
 
 // Mentre l'utente scrive, togliamo l'errore
 campoIngredienti.addEventListener("input", nascondiErrore);
+
+// Credito della foto del banner, nel piè di pagina
+scriviCredito(document.getElementById("credito-banner"), FOTO_BANNER);

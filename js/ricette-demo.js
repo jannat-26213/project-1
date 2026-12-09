@@ -298,3 +298,6 @@ const RICETTE_DEMO = [
     ]
   }
 ];
+
+// Foto del banner in cima alla pagina (per il credito nel piè di pagina)
+const FOTO_BANNER = null;
