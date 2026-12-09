@@ -12,27 +12,35 @@ Non serve installare niente:
 ## Struttura dei file
 
 ```
-├── index.html            → pagina di ricerca e risultato
-├── css/style.css         → tutta la grafica
-├── js/ricette-demo.js    → ricette di esempio (modalità demo)
-└── js/app.js             → logica principale
+├── index.html            → la pagina: copertina, ricerca e risultato
+├── css/style.css         → grafica della pagina (anche tema scuro)
+├── css/copertina.css     → copertina animata in cima
+├── js/tema.js            → tema chiaro/scuro 🌙/☀️
+├── js/ricette-demo.js    → 14 ricette di esempio in 3 lingue
+├── js/lingue.js          → testi della pagina in IT / EN / BN
+├── js/app.js             → ricerca e risultato
+├── js/copertina.js       → animazione della copertina
+└── img/ricette/          → foto dei piatti
 ```
 
 ## Tecnologie
 
-HTML, CSS e JavaScript puro, senza server. In futuro: API di Claude per generare le ricette, localStorage per i preferiti, Web Speech API per la lettura vocale, GitHub Pages per la pubblicazione.
+HTML, CSS e JavaScript puro, senza server. localStorage ricorda la lingua e il tema scelti. In futuro: API di Claude per generare le ricette, Web Speech API per la lettura vocale, GitHub Pages per la pubblicazione.
 
 ## Stato del progetto
 
 Per ora l'app funziona in **modalità demo**: cerca la ricetta più adatta tra 14 ricette di esempio, in base agli ingredienti e alla dieta scelta.
 
-- [x] Grafica fresca e moderna (verde, bianco, font Poppins)
+- [x] Copertina animata, colori caldi, modalità scura
 - [x] Layout responsive: una colonna su telefono, due su computer
-- [x] Ricerca per ingredienti (modalità demo)
+- [x] Ricerca per ingredienti (modalità demo), in qualsiasi delle 3 lingue
 - [x] Filtri dieta: qualsiasi, vegetariana, vegana, halal, senza glutine, veloce
-- [x] Emoji del piatto
+- [x] Foto del piatto (con emoji se la foto manca)
+- [x] Più lingue: italiano, inglese, bengalese
 - [ ] Ricette generate dall'AI (API di Claude)
-- [ ] Più lingue: italiano, inglese, bengalese
 - [ ] Ricette preferite (localStorage) e pagina Preferiti
 - [ ] Pulsante "Ascolta" (lettura vocale)
-- [ ] Pubblicazione su GitHub Pages
+
+## Crediti delle foto
+
+Le foto dei piatti vengono da [Wikimedia Commons](https://commons.wikimedia.org/) e hanno licenze libere (CC0, CC BY, CC BY-SA o pubblico dominio). Autore e licenza di ogni foto sono in `js/ricette-demo.js` e compaiono sotto la foto nell'app, con il link alla pagina originale.

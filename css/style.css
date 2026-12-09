@@ -37,8 +37,9 @@
   --raggio-medio: 16px;
   --pillola: 999px;
 
-  --font-titoli: "Fraunces", Georgia, "Times New Roman", serif;
-  --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Noto Sans Bengali disegna le lettere bengalesi (Fraunces e Poppins non le hanno) */
+  --font-titoli: "Fraunces", "Noto Sans Bengali", Georgia, "Times New Roman", serif;
+  --font: "Poppins", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   color-scheme: light;
 }
@@ -206,6 +207,37 @@ img {
   box-shadow: var(--ombra);
   cursor: pointer;
   transition: transform 0.3s;
+}
+
+/* Scelta della lingua: IT / EN / বাং */
+.lingue {
+  display: flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--superficie);
+  border: 1px solid var(--bordo);
+  border-radius: var(--pillola);
+  box-shadow: var(--ombra);
+}
+
+.lingue__bottone {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--testo-tenue);
+  background: transparent;
+  border: 0;
+  border-radius: var(--pillola);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.lingue__bottone[aria-pressed="true"] {
+  color: #FFFFFF;
+  background: var(--gradiente);
 }
 
 .bottone-tema__sole { display: none; }
@@ -380,7 +412,7 @@ textarea[aria-invalid="true"] {
   transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
 }
 
-.bottone span {
+.bottone .freccia {
   transition: transform 0.2s;
 }
 
@@ -728,6 +760,7 @@ textarea[aria-invalid="true"] {
 @media (hover: hover) {
   .logo:hover .logo__icona { transform: rotate(-15deg) scale(1.1); }
   .bottone-tema:hover { transform: rotate(20deg) scale(1.08); }
+  .lingue__bottone:not([aria-pressed="true"]):hover { color: var(--testo); background: var(--superficie-2); }
 
   .scheda:hover,
   .passi-info li:hover {
@@ -754,7 +787,7 @@ textarea[aria-invalid="true"] {
     box-shadow: 0 16px 30px -10px rgba(220, 38, 38, 0.65);
   }
 
-  .bottone:hover span { transform: translateX(4px); }
+  .bottone:hover .freccia { transform: translateX(4px); }
 
   .bottone--secondario:hover {
     background: var(--superficie-2);
@@ -796,9 +829,33 @@ textarea[aria-invalid="true"] {
   }
 }
 
-/* Telefoni piccoli: il badge "demo" lascia spazio al logo */
-@media (max-width: 420px) {
+/* Telefoni: il badge "demo" e il nome accanto al logo lasciano
+   spazio ai pulsanti della lingua e del tema */
+@media (max-width: 600px) {
   .badge-demo { display: none; }
+}
+
+@media (max-width: 480px) {
+  .logo__testo { display: none; }
+}
+
+/* =========================================================
+   Bengalese
+   ========================================================= */
+/* Le lettere bengalesi sono più alte: un po' più di spazio tra le righe */
+:lang(bn) h1,
+:lang(bn) h2,
+:lang(bn) h3,
+:lang(bn) .logo,
+:lang(bn) .vuoto__titolo,
+:lang(bn) .passi-info strong {
+  font-family: "Noto Sans Bengali", var(--font);
+  line-height: 1.4;
+}
+
+/* Numeri dei passaggi in cifre bengalesi: ১, ২, ৩... */
+:lang(bn) .lista-passaggi li::before {
+  content: counter(passo, bengali);
 }
 
 /* Niente animazioni per chi le ha disattivate nel sistema */

@@ -3,34 +3,44 @@
    pulsanti "Rivedi" e "Salta"
    ========================================================= */
 
-// Divide il titolo in lettere per farle salire una alla volta
-(function () {
+// Divide il titolo in lettere per farle salire una alla volta.
+// In bengalese le lettere si uniscono tra loro (vocali, legature):
+// lì facciamo salire una PAROLA alla volta, così la scrittura resta corretta.
+function dividiTitolo(el) {
   var i = 0;
-  document.querySelectorAll("[data-split]").forEach(function (el) {
-    var text = el.getAttribute("data-split");
-    el.setAttribute("aria-label", text);
-    el.textContent = "";
-    text.split(" ").forEach(function (word, n, arr) {
-      var w = document.createElement("span");
-      w.className = "w";
-      w.setAttribute("aria-hidden", "true");
-      word.split("").forEach(function (ch) {
-        var lw = document.createElement("span");
-        lw.className = "lw";
-        var l = document.createElement("span");
-        l.className = "l";
-        l.style.setProperty("--i", i++);
-        l.textContent = ch;
-        lw.appendChild(l);
-        w.appendChild(lw);
-      });
-      el.appendChild(w);
-      if (n < arr.length - 1) el.appendChild(document.createTextNode(" "));
+  var text = el.getAttribute("data-split");
+  var perParola = document.documentElement.lang === "bn";
+  el.setAttribute("aria-label", text);
+  el.textContent = "";
+  text.split(" ").forEach(function (word, n, arr) {
+    var w = document.createElement("span");
+    w.className = "w";
+    w.setAttribute("aria-hidden", "true");
+    var pezzi = perParola ? [word] : Array.from(word);
+    pezzi.forEach(function (ch) {
+      var lw = document.createElement("span");
+      lw.className = "lw";
+      var l = document.createElement("span");
+      l.className = "l";
+      l.style.setProperty("--i", perParola ? i++ * 4 : i++);
+      l.textContent = ch;
+      lw.appendChild(l);
+      w.appendChild(lw);
     });
+    el.appendChild(w);
+    if (n < arr.length - 1) el.appendChild(document.createTextNode(" "));
   });
-})();
+}
+
+document.querySelectorAll("[data-split]").forEach(dividiTitolo);
 
 var copertina = document.getElementById("copertina");
+
+// Cambio di lingua: nuovo titolo, mostrato subito (senza rifare l'animazione)
+document.addEventListener("linguacambiata", function () {
+  copertina.classList.add("done");
+  document.querySelectorAll("[data-split]").forEach(dividiTitolo);
+});
 
 function rivediCopertina() {
   copertina.classList.remove("done", "run");

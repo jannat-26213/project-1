@@ -11,10 +11,10 @@
   <!-- Tema chiaro/scuro: va caricato subito, così la pagina non "lampeggia" -->
   <script src="js/tema.js"></script>
 
-  <!-- Font: Fraunces per i titoli, Poppins per il testo -->
+  <!-- Font: Fraunces per i titoli, Poppins per il testo, Noto Sans Bengali per il bengalese -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/copertina.css">
@@ -26,10 +26,18 @@
     <div class="contenitore intestazione__riga">
       <a href="index.html" class="logo">
         <span class="logo__icona" aria-hidden="true">🍳</span>
-        Cosa cucino oggi?
+        <span class="logo__testo" data-testo="titoloApp">Cosa cucino oggi?</span>
       </a>
       <div class="intestazione__azioni">
-        <span class="badge-demo" title="Per ora l'app usa ricette di esempio, senza AI">Modalità demo</span>
+        <span class="badge-demo" data-testo="demo" data-testo-title="demoInfo" title="Per ora l'app usa ricette di esempio, senza AI">Modalità demo</span>
+
+        <!-- Scelta della lingua -->
+        <div class="lingue" role="group" aria-label="Lingua" data-testo-aria-label="lingua">
+          <button type="button" class="lingue__bottone" data-lingua="it" lang="it" title="Italiano" aria-pressed="true">IT</button>
+          <button type="button" class="lingue__bottone" data-lingua="en" lang="en" title="English" aria-pressed="false">EN</button>
+          <button type="button" class="lingue__bottone" data-lingua="bn" lang="bn" title="বাংলা" aria-pressed="false">বাং</button>
+        </div>
+
         <button type="button" id="cambia-tema" class="bottone-tema" aria-label="Attiva la modalità scura" aria-pressed="false">
           <span class="bottone-tema__luna" aria-hidden="true">🌙</span>
           <span class="bottone-tema__sole" aria-hidden="true">☀️</span>
@@ -42,8 +50,8 @@
   <section class="copertina run" id="copertina">
 
     <div class="ctl">
-      <button type="button" id="rivedi" aria-label="Rivedi l'animazione">Rivedi</button>
-      <button type="button" id="salta" aria-label="Salta l'animazione">Salta</button>
+      <button type="button" id="rivedi" data-testo="rivedi" data-testo-aria-label="rivediInfo" aria-label="Rivedi l'animazione">Rivedi</button>
+      <button type="button" id="salta" data-testo="salta" data-testo-aria-label="saltaInfo" aria-label="Salta l'animazione">Salta</button>
     </div>
 
     <div class="stage" aria-hidden="true">
@@ -64,9 +72,9 @@
 
     <h1 class="title" data-split="Cosa cucino oggi?">Cosa cucino oggi?</h1>
 
-    <p class="sub">Scrivi cosa hai in frigo, al resto pensiamo noi.</p>
+    <p class="sub" data-testo="sottotitolo">Scrivi cosa hai in frigo, al resto pensiamo noi.</p>
 
-    <a class="go" id="vai-cerca" href="#cerca">Trova la tua ricetta</a>
+    <a class="go" id="vai-cerca" href="#cerca" data-testo="vaiCerca">Trova la tua ricetta</a>
 
   </section>
 
@@ -76,70 +84,70 @@
 
       <!-- ===== Modulo di ricerca ===== -->
       <section class="scheda scheda--cerca" id="cerca" aria-labelledby="titolo-cerca">
-        <h2 id="titolo-cerca">Cerca una ricetta</h2>
+        <h2 id="titolo-cerca" data-testo="cercaTitolo">Cerca una ricetta</h2>
 
         <form id="modulo-ricerca" novalidate>
-          <label for="ingredienti" class="etichetta-campo">Che ingredienti hai?</label>
+          <label for="ingredienti" class="etichetta-campo" data-testo="domandaIngredienti">Che ingredienti hai?</label>
           <textarea id="ingredienti" name="ingredienti" rows="3"
-                    placeholder="es. uova, zucchine, pomodori"></textarea>
-          <p class="aiuto">Separa gli ingredienti con una virgola.</p>
+                    placeholder="es. uova, zucchine, pomodori" data-testo-placeholder="segnaposto"></textarea>
+          <p class="aiuto" data-testo="aiuto">Separa gli ingredienti con una virgola.</p>
 
           <!-- Suggerimenti rapidi: cliccando si aggiunge l'ingrediente -->
-          <div class="suggerimenti" aria-label="Ingredienti suggeriti">
-            <button type="button" class="chip" data-ingrediente="uova">🥚 uova</button>
-            <button type="button" class="chip" data-ingrediente="pasta">🍝 pasta</button>
-            <button type="button" class="chip" data-ingrediente="pomodori">🍅 pomodori</button>
-            <button type="button" class="chip" data-ingrediente="zucchine">🥒 zucchine</button>
-            <button type="button" class="chip" data-ingrediente="ceci">🫘 ceci</button>
-            <button type="button" class="chip" data-ingrediente="pollo">🍗 pollo</button>
+          <div class="suggerimenti" aria-label="Ingredienti suggeriti" data-testo-aria-label="suggeriti">
+            <button type="button" class="chip" data-chiave="uova" data-emoji="🥚" data-ingrediente="uova">🥚 uova</button>
+            <button type="button" class="chip" data-chiave="pasta" data-emoji="🍝" data-ingrediente="pasta">🍝 pasta</button>
+            <button type="button" class="chip" data-chiave="pomodori" data-emoji="🍅" data-ingrediente="pomodori">🍅 pomodori</button>
+            <button type="button" class="chip" data-chiave="zucchine" data-emoji="🥒" data-ingrediente="zucchine">🥒 zucchine</button>
+            <button type="button" class="chip" data-chiave="ceci" data-emoji="🫘" data-ingrediente="ceci">🫘 ceci</button>
+            <button type="button" class="chip" data-chiave="pollo" data-emoji="🍗" data-ingrediente="pollo">🍗 pollo</button>
           </div>
 
           <fieldset class="gruppo-filtri">
-            <legend class="etichetta-campo">Dieta</legend>
+            <legend class="etichetta-campo" data-testo="dieta">Dieta</legend>
             <div class="filtri">
               <label class="filtro">
                 <input type="radio" name="dieta" value="qualsiasi" checked>
-                <span>🍽️ Qualsiasi</span>
+                <span data-testo="dietaQualsiasi" data-emoji="🍽️">🍽️ Qualsiasi</span>
               </label>
               <label class="filtro">
                 <input type="radio" name="dieta" value="vegetariana">
-                <span>🥕 Vegetariana</span>
+                <span data-testo="dietaVegetariana" data-emoji="🥕">🥕 Vegetariana</span>
               </label>
               <label class="filtro">
                 <input type="radio" name="dieta" value="vegana">
-                <span>🌱 Vegana</span>
+                <span data-testo="dietaVegana" data-emoji="🌱">🌱 Vegana</span>
               </label>
               <label class="filtro">
                 <input type="radio" name="dieta" value="halal">
-                <span>☪️ Halal</span>
+                <span data-testo="dietaHalal" data-emoji="☪️">☪️ Halal</span>
               </label>
               <label class="filtro">
                 <input type="radio" name="dieta" value="senza-glutine">
-                <span>🌾 Senza glutine</span>
+                <span data-testo="dietaSenzaGlutine" data-emoji="🌾">🌾 Senza glutine</span>
               </label>
               <label class="filtro">
                 <input type="radio" name="dieta" value="veloce">
-                <span>⚡ Veloce (meno di 15 min)</span>
+                <span data-testo="dietaVeloce" data-emoji="⚡">⚡ Veloce (meno di 15 min)</span>
               </label>
             </div>
           </fieldset>
 
           <p id="errore" class="errore" role="alert" hidden></p>
 
-          <button type="submit" class="bottone">Trova ricetta <span aria-hidden="true">→</span></button>
+          <button type="submit" class="bottone"><span data-testo="trova">Trova ricetta</span> <span class="freccia" aria-hidden="true">→</span></button>
         </form>
       </section>
 
       <!-- ===== Risultato ===== -->
-      <section id="risultato" class="scheda scheda--risultato" aria-live="polite" aria-label="Ricetta proposta">
+      <section id="risultato" class="scheda scheda--risultato" aria-live="polite" aria-label="Ricetta proposta" data-testo-aria-label="risultato">
 
         <!-- Messaggio iniziale, prima della ricerca -->
         <div id="vuoto" class="vuoto">
           <div class="vuoto__icone" aria-hidden="true">
             <span>🍅</span><span>🧄</span><span>🥕</span>
           </div>
-          <p class="vuoto__titolo">La tua ricetta apparirà qui</p>
-          <p>Scrivi qualche ingrediente e premi “Trova ricetta”.</p>
+          <p class="vuoto__titolo" data-testo="vuotoTitolo">La tua ricetta apparirà qui</p>
+          <p data-testo="vuotoTesto">Scrivi qualche ingrediente e premi “Trova ricetta”.</p>
         </div>
 
         <!-- La ricetta (nascosta finché non si cerca) -->
@@ -157,14 +165,14 @@
             <h2 id="ricetta-nome" class="ricetta__nome"></h2>
             <ul id="ricetta-etichette" class="etichette"></ul>
 
-            <h3>Ingredienti</h3>
+            <h3 data-testo="ingredienti">Ingredienti</h3>
             <ul id="ricetta-ingredienti" class="lista-ingredienti"></ul>
-            <p id="ricetta-legenda" class="legenda" hidden>✓ = ingredienti che hai già</p>
+            <p id="ricetta-legenda" class="legenda" data-testo="legenda" hidden>✓ = ingredienti che hai già</p>
 
-            <h3>Passaggi</h3>
+            <h3 data-testo="passaggi">Passaggi</h3>
             <ol id="ricetta-passaggi" class="lista-passaggi"></ol>
 
-            <button type="button" id="altra-idea" class="bottone bottone--secondario">🔄 Un'altra idea</button>
+            <button type="button" id="altra-idea" class="bottone bottone--secondario" data-testo="altraIdea">🔄 Un'altra idea</button>
           </div>
         </article>
       </section>
@@ -173,37 +181,38 @@
 
     <!-- ===== Come funziona ===== -->
     <section class="info" aria-labelledby="titolo-info">
-      <h2 id="titolo-info">Come funziona</h2>
+      <h2 id="titolo-info" data-testo="comeFunziona">Come funziona</h2>
       <ol class="passi-info">
         <li>
           <span class="passi-info__icona" aria-hidden="true">✍️</span>
-          <strong>Scrivi</strong>
-          gli ingredienti che hai in casa.
+          <strong data-testo="passo1Titolo">Scrivi</strong>
+          <span data-testo="passo1">gli ingredienti che hai in casa.</span>
         </li>
         <li>
           <span class="passi-info__icona" aria-hidden="true">🥗</span>
-          <strong>Scegli</strong>
-          la tua dieta.
+          <strong data-testo="passo2Titolo">Scegli</strong>
+          <span data-testo="passo2">la tua dieta.</span>
         </li>
         <li>
           <span class="passi-info__icona" aria-hidden="true">👩‍🍳</span>
-          <strong>Cucina</strong>
-          seguendo i passaggi. Buon appetito!
+          <strong data-testo="passo3Titolo">Cucina</strong>
+          <span data-testo="passo3">seguendo i passaggi. Buon appetito!</span>
         </li>
       </ol>
-      <p class="nota">Per ora l'app usa ricette di esempio (modalità demo). Presto le ricette saranno create dall'intelligenza artificiale.</p>
+      <p class="nota" data-testo="nota">Per ora l'app usa ricette di esempio (modalità demo). Presto le ricette saranno create dall'intelligenza artificiale.</p>
     </section>
 
   </main>
 
   <footer class="piede">
     <div class="contenitore">
-      <p>Cosa cucino oggi? · Progetto scolastico 2026</p>
+      <p data-testo="piede">Cosa cucino oggi? · Progetto scolastico 2026</p>
     </div>
   </footer>
 
-  <!-- Prima i dati delle ricette, poi la logica -->
+  <!-- Prima i dati delle ricette e i testi, poi la logica -->
   <script src="js/ricette-demo.js"></script>
+  <script src="js/lingue.js"></script>
   <script src="js/app.js"></script>
   <script src="js/copertina.js"></script>
 </body>

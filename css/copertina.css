@@ -14,8 +14,8 @@
   --pan: #1a1311;
   /* 1u = scala della scena (si riduce sul telefono) */
   --u: min(1px, calc(74vw / 340));
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Fraunces", "Noto Sans Bengali", Georgia, "Times New Roman", serif;
+  --sans: "Poppins", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   position: relative;
   overflow: hidden;          /* il manico della padella non esce dallo schermo */
@@ -229,6 +229,14 @@
 .copertina.done .go    { opacity: 1; transform: none; }
 .copertina.done *      { animation: none !important; }
 .copertina.done .steam { opacity: 0; }
+
+/* Bengalese: lettere più alte, serve più spazio tra le righe */
+.copertina:lang(bn) .title {
+  font-family: "Noto Sans Bengali", var(--sans);
+  font-size: clamp(36px, 9vw, 72px);
+  line-height: 1.35;
+  max-width: 16ch;
+}
 
 /* Computer: più spazio, le schede salgono di più */
 @media (min-width: 900px) {
