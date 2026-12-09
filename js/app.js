@@ -85,6 +85,8 @@ function leggiIngredienti(testo) {
 function rispettaDieta(ricetta, dieta) {
   if (dieta === "qualsiasi") return true;
   if (dieta === "veloce") return ricetta.tempo < 15;
+  // Una ricetta vegana è sempre anche vegetariana
+  if (dieta === "vegetariana" && ricetta.diete.includes("vegana")) return true;
   return ricetta.diete.includes(dieta);
 }
 
@@ -202,13 +204,13 @@ function scorriAlRisultato() {
    --------------------------------------------------------- */
 
 // Clic su "Trova ricetta"
-modulo.addEventListener("submit", function (evento) {
-  evento.preventDefault(); // la pagina non si ricarica
-
+// Cerca con gli ingredienti e la dieta scelti ADESSO e mostra la prima ricetta.
+// Restituisce false se il campo ingredienti è vuoto.
+function eseguiRicerca() {
   ingredientiUtente = leggiIngredienti(campoIngredienti.value);
   if (ingredientiUtente.length === 0) {
     mostraErrore("Scrivi almeno un ingrediente.");
-    return;
+    return false;
   }
   nascondiErrore();
 
@@ -217,7 +219,25 @@ modulo.addEventListener("submit", function (evento) {
   posizione = 0;
 
   mostraRicetta(risultati[posizione]);
-  scorriAlRisultato();
+  return true;
+}
+
+modulo.addEventListener("submit", function (evento) {
+  evento.preventDefault(); // la pagina non si ricarica
+  if (eseguiRicerca()) {
+    scorriAlRisultato();
+  }
+});
+
+// Cambio della dieta: se c'è già una ricetta sullo schermo, rifacciamo
+// subito la ricerca. Così non resta visibile (né torna con "Un'altra idea")
+// una ricetta che non rispetta la nuova dieta.
+modulo.querySelectorAll('input[name="dieta"]').forEach(function (filtro) {
+  filtro.addEventListener("change", function () {
+    if (!boxRicetta.hidden) {
+      eseguiRicerca();
+    }
+  });
 });
 
 // Clic su "Un'altra idea": passa alla ricetta successiva
