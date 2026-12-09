@@ -305,6 +305,53 @@ textarea[aria-invalid="true"] {
   border-color: var(--rosso);
 }
 
+/* Campo ingredienti con il microfono 🎤 dentro, in alto a destra */
+.campo-ingredienti {
+  position: relative;
+}
+
+.campo-ingredienti textarea {
+  padding-right: 68px;
+}
+
+.microfono {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  color: #FFFFFF;
+  background: var(--gradiente);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--ombra-bottone);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+/* Mentre ascolta, il microfono "pulsa" */
+.microfono[aria-pressed="true"] {
+  animation: pulsa 1.2s ease-in-out infinite;
+}
+
+@keyframes pulsa {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+  50%      { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+}
+
+.stato-voce {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--arancione-forte);
+  background: var(--superficie-2);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 8px 0 0;
+}
+
 .aiuto {
   font-size: 0.85rem;
   color: var(--testo-tenue);
@@ -770,6 +817,8 @@ textarea[aria-invalid="true"] {
 
   .scheda--risultato:hover .ricetta__foto { transform: scale(1.06); }
   .passi-info li:hover .passi-info__icona { transform: scale(1.12) rotate(-6deg); }
+
+  .microfono:hover { transform: scale(1.08); }
 
   .chip:hover {
     transform: translateY(-2px);

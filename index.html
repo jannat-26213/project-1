@@ -88,8 +88,16 @@
 
         <form id="modulo-ricerca" novalidate>
           <label for="ingredienti" class="etichetta-campo" data-testo="domandaIngredienti">Che ingredienti hai?</label>
-          <textarea id="ingredienti" name="ingredienti" rows="3"
-                    placeholder="es. uova, zucchine, pomodori" data-testo-placeholder="segnaposto"></textarea>
+          <div class="campo-ingredienti">
+            <textarea id="ingredienti" name="ingredienti" rows="3"
+                      placeholder="es. uova, zucchine, pomodori" data-testo-placeholder="segnaposto"></textarea>
+            <!-- Pulsante microfono: si vede solo se il browser sa ascoltare (js/voce.js) -->
+            <button type="button" id="microfono" class="microfono" hidden
+                    aria-label="Detta gli ingredienti" data-testo-aria-label="microfono" aria-pressed="false">
+              <span aria-hidden="true">🎤</span>
+            </button>
+          </div>
+          <p id="stato-voce" class="stato-voce" aria-live="polite" hidden></p>
           <p class="aiuto" data-testo="aiuto">Separa gli ingredienti con una virgola.</p>
 
           <!-- Suggerimenti rapidi: cliccando si aggiunge l'ingrediente -->
@@ -215,5 +223,6 @@
   <script src="js/lingue.js"></script>
   <script src="js/app.js"></script>
   <script src="js/copertina.js"></script>
+  <script src="js/voce.js"></script>
 </body>
 </html>

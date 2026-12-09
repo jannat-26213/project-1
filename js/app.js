@@ -276,12 +276,13 @@ function mostraRicetta(risultato, animazione = true) {
 }
 
 // chiave = nome del testo in js/lingue.js, es. "erroreVuoto"
-function mostraErrore(chiave) {
+// conFocus = false per non aprire la tastiera del telefono (es. errori della voce)
+function mostraErrore(chiave, conFocus = true) {
   erroreMostrato = chiave;
   boxErrore.textContent = t(chiave);
   boxErrore.hidden = false;
   campoIngredienti.setAttribute("aria-invalid", "true");
-  campoIngredienti.focus();
+  if (conFocus) campoIngredienti.focus();
 }
 
 function nascondiErrore() {
