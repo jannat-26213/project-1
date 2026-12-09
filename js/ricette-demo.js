@@ -686,7 +686,12 @@ const RICETTE_DEMO = [
   {
     id: "pollo-curry",
     emoji: "🍛",
-    foto: null,
+    foto: {
+      file: "img/ricette/pollo-curry.jpg",
+      autore: "Gaurav Dhwaj Khadka",
+      licenza: "CC BY-SA 4.0",
+      link: "https://commons.wikimedia.org/wiki/File:Chicken_Curry_4.jpg"
+    },
     tempo: 35,
     diete: ["halal", "senza-glutine"],
     allergeni: [],
@@ -733,7 +738,12 @@ const RICETTE_DEMO = [
   {
     id: "pollo-patate",
     emoji: "🍗",
-    foto: null,
+    foto: {
+      file: "img/ricette/pollo-patate.jpg",
+      autore: "Silar",
+      licenza: "CC BY-SA 4.0",
+      link: "https://commons.wikimedia.org/wiki/File:02023_0151_Roasted_Chicken_and_Potatoes.jpg"
+    },
     tempo: 50,
     diete: ["halal", "senza-glutine"],
     allergeni: [],
@@ -777,7 +787,12 @@ const RICETTE_DEMO = [
   {
     id: "riso-pollo",
     emoji: "🍚",
-    foto: null,
+    foto: {
+      file: "img/ricette/riso-pollo.jpg",
+      autore: "Andy Li",
+      licenza: "CC0",
+      link: "https://commons.wikimedia.org/wiki/File:Chicken_fried_rice_-_Stir_Fry_by_CK_2023-12-02.jpg"
+    },
     tempo: 25,
     diete: ["halal", "senza-glutine"],
     allergeni: ["uova"],
@@ -821,7 +836,12 @@ const RICETTE_DEMO = [
   {
     id: "uova-purgatorio",
     emoji: "🍅",
-    foto: null,
+    foto: {
+      file: "img/ricette/uova-purgatorio.jpg",
+      autore: "Calliopejen1",
+      licenza: "CC BY-SA 3.0",
+      link: "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
+    },
     tempo: 20,
     diete: ["vegetariana", "halal", "senza-glutine"],
     allergeni: ["uova"],
@@ -865,7 +885,12 @@ const RICETTE_DEMO = [
   {
     id: "pasta-zucchine",
     emoji: "🥒",
-    foto: null,
+    foto: {
+      file: "img/ricette/pasta-zucchine.jpg",
+      autore: "Civa61",
+      licenza: "CC BY-SA 4.0",
+      link: "https://commons.wikimedia.org/wiki/File:Fusilli_pomodorini_e_zucchine.jpg"
+    },
     tempo: 20,
     diete: ["vegetariana", "vegana", "halal"],
     allergeni: ["glutine"],
@@ -909,7 +934,12 @@ const RICETTE_DEMO = [
   {
     id: "ceci-curry",
     emoji: "🫘",
-    foto: null,
+    foto: {
+      file: "img/ricette/ceci-curry.jpg",
+      autore: "Billjones94",
+      licenza: "CC BY-SA 4.0",
+      link: "https://commons.wikimedia.org/wiki/File:Simple_chana_masala.jpg"
+    },
     tempo: 25,
     diete: ["vegetariana", "vegana", "halal", "senza-glutine"],
     allergeni: [],
