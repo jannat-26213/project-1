@@ -301,6 +301,3 @@ document.querySelectorAll(".chip").forEach(function (chip) {
 
 // Mentre l'utente scrive, togliamo l'errore
 campoIngredienti.addEventListener("input", nascondiErrore);
-
-// Credito della foto del banner, nel piè di pagina
-scriviCredito(document.getElementById("credito-banner"), FOTO_BANNER);
