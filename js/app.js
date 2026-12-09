@@ -4,6 +4,8 @@
    Per ora l'app è in MODALITÀ DEMO: cerca la ricetta più
    adatta tra quelle in js/ricette-demo.js.
    I testi nelle 3 lingue arrivano da js/lingue.js (funzione t).
+   Il profilo (allergie, dieta, ingredienti da evitare) è in
+   js/profilo.js (funzione rispettaProfilo).
    Più avanti qui collegheremo l'AI (js/ai.js).
    ========================================================= */
 
@@ -26,11 +28,44 @@ const elIngredienti = document.getElementById("ricetta-ingredienti");
 const elLegenda = document.getElementById("ricetta-legenda");
 const elPassaggi = document.getElementById("ricetta-passaggi");
 const bottoneAltraIdea = document.getElementById("altra-idea");
+const boxVarianti = document.getElementById("varianti");
+const listaVarianti = document.getElementById("varianti-lista");
 
 // Ricette trovate nell'ultima ricerca (per "Un'altra idea")
 let risultati = [];
 let posizione = 0;
 let ingredientiUtente = [];
+// Ingredienti scritti ma vietati dal profilo (es. "uova" per chi è allergico)
+let ingredientiVietati = [];
+
+// Ricette viste di recente (le ultime prima). A parità di punti
+// proponiamo prima quelle NON viste, così non esce sempre la stessa.
+const MAX_VISTE = 10;
+let ricetteViste = leggiViste();
+
+function leggiViste() {
+  try {
+    const dati = JSON.parse(localStorage.getItem("ricetteViste"));
+    return Array.isArray(dati) ? dati.filter(function (id) { return typeof id === "string"; }) : [];
+  } catch (errore) {
+    return [];
+  }
+}
+
+function segnaComeVista(id) {
+  ricetteViste = [id].concat(ricetteViste.filter(function (x) { return x !== id; })).slice(0, MAX_VISTE);
+  try {
+    localStorage.setItem("ricetteViste", JSON.stringify(ricetteViste));
+  } catch (errore) {
+    // Non importa: vale finché la pagina resta aperta
+  }
+}
+
+// 0 = mai vista (o vista tanto tempo fa), più alto = vista più di recente
+function quantoRecente(id) {
+  const i = ricetteViste.indexOf(id);
+  return i === -1 ? 0 : MAX_VISTE - i;
+}
 
 // Chiave del messaggio di errore mostrato (per tradurlo se cambia la lingua)
 let erroreMostrato = null;
@@ -63,14 +98,43 @@ function radice(parola) {
   return parola;
 }
 
+// Quante lettere bisogna cambiare per passare da una parola all'altra?
+// "chiken" → "chicken" = 1 (manca una "c"). Serve per perdonare i piccoli errori.
+function distanza(a, b) {
+  let riga = Array.from({ length: b.length + 1 }, function (_, j) { return j; });
+  for (let i = 1; i <= a.length; i++) {
+    const nuova = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const costo = a[i - 1] === b[j - 1] ? 0 : 1;
+      nuova[j] = Math.min(riga[j] + 1, nuova[j - 1] + 1, riga[j - 1] + costo);
+    }
+    riga = nuova;
+  }
+  return riga[b.length];
+}
+
+// Vero se una delle parole di "testo" comincia con "pezzo"
+// es. ("petto di poll", "poll") → vero; ("cipoll", "poll") → falso
+function iniziaUnaParola(testo, pezzo) {
+  return testo.split(/\s+/).some(function (parola) {
+    return parola.startsWith(pezzo);
+  });
+}
+
 // Vero se l'ingrediente scritto dall'utente corrisponde alla parola
 function corrisponde(ingrediente, parola) {
   const a = radice(normalizza(ingrediente));
   const b = radice(normalizza(parola));
   if (a === b) return true;
-  // "petto di pollo" contiene "poll"; "pomodorini" contiene "pomodor"
-  if (b.length >= 4 && a.includes(b)) return true;
-  if (a.length >= 4 && b.includes(a)) return true;
+  // "petto di pollo" contiene "poll"; "pomodorini" comincia con "pomodor".
+  // Solo all'inizio di una parola: "cipolla" NON contiene il pollo!
+  if (b.length >= 4 && iniziaUnaParola(a, b)) return true;
+  if (a.length >= 4 && iniziaUnaParola(b, a)) return true;
+  // Piccoli errori di battitura: 1 lettera sbagliata nelle parole lunghe
+  // (es. "chiken" = "chicken", "মুরগী" = "মুরগি"), 2 in quelle molto lunghe.
+  // Le parole corte devono essere esatte, sennò "pollo" e "polpo" sarebbero uguali.
+  const corta = Math.min(a.length, b.length);
+  if (corta >= 5 && distanza(a, b) <= (corta >= 8 ? 2 : 1)) return true;
   return false;
 }
 
@@ -96,28 +160,54 @@ function rispettaDieta(ricetta, dieta) {
   return ricetta.diete.includes(dieta);
 }
 
-// Quanti ingredienti dell'utente usa questa ricetta?
+// Ingredienti "principali" (carne, pesce, uova, legumi): sono quelli attorno
+// a cui si sceglie il piatto, quindi valgono di più degli altri.
+// Così con "pollo, pane" esce una ricetta con il pollo, non la bruschetta.
+const INGREDIENTI_PRINCIPALI = [
+  "pollo", "chicken", "মুরগি", "চিকেন",
+  "tonno", "tuna", "টুনা", "pesce", "fish", "মাছ",
+  "guanciale", "pancetta", "bacon", "pork", "বেকন",
+  "uova", "egg", "ডিম",
+  "ceci", "chickpea", "ছোলা", "কাবুলি",
+  "lenticchie", "lentil", "মসুর"
+];
+const PESO_PRINCIPALE = 3;   // un ingrediente principale vale 3 punti, gli altri 1
+
+function eIngredientePrincipale(ingrediente) {
+  return INGREDIENTI_PRINCIPALI.some(function (parola) {
+    return corrisponde(ingrediente, parola);
+  });
+}
+
+// Quanti punti fa questa ricetta con gli ingredienti dell'utente?
 function contaCorrispondenze(ricetta, ingredienti) {
   let punti = 0;
   for (const ingrediente of ingredienti) {
     const trovato = ricetta.parole.some(function (parola) {
       return corrisponde(ingrediente, parola);
     });
-    if (trovato) punti++;
+    if (trovato) {
+      punti += eIngredientePrincipale(ingrediente) ? PESO_PRINCIPALE : 1;
+    }
   }
   return punti;
 }
 
-// Restituisce le ricette ordinate dalla più adatta alla meno adatta
+// Restituisce le ricette ordinate dalla più adatta alla meno adatta.
+// Le ricette che non vanno bene per il profilo (allergie!) non entrano mai.
 function cercaRicette(ingredienti, dieta) {
   return RICETTE_DEMO
-    .filter(function (ricetta) { return rispettaDieta(ricetta, dieta); })
+    .filter(function (ricetta) { return rispettaDieta(ricetta, dieta) && rispettaProfilo(ricetta); })
     .map(function (ricetta) {
       return { ricetta: ricetta, punti: contaCorrispondenze(ricetta, ingredienti) };
     })
     .sort(function (x, y) {
-      // Prima chi usa più ingredienti; a parità, la ricetta più semplice
+      // 1) Prima chi usa più ingredienti
       if (y.punti !== x.punti) return y.punti - x.punti;
+      // 2) A parità di punti, prima quelle che non hai visto di recente
+      const vista = quantoRecente(x.ricetta.id) - quantoRecente(y.ricetta.id);
+      if (vista !== 0) return vista;
+      // 3) Poi la ricetta più semplice
       return x.ricetta.parole.length - y.ricetta.parole.length;
     });
 }
@@ -173,13 +263,16 @@ function mostraRicetta(risultato, animazione = true) {
   // Nome, ingredienti e passaggi nella lingua scelta
   const testo = ricetta[linguaAttuale] || ricetta.it;
 
-  // Avviso se la ricetta non usa nessuno degli ingredienti scritti
-  if (risultato.punti === 0) {
-    elAvviso.textContent = t("avvisoNessuna");
-    elAvviso.hidden = false;
-  } else {
-    elAvviso.hidden = true;
+  // Avvisi: ingredienti vietati dal profilo, oppure nessun ingrediente usato
+  const avvisi = [];
+  if (ingredientiVietati.length > 0) {
+    avvisi.push(t("avvisoProfilo", ingredientiVietati.join(", ")));
   }
+  if (risultato.punti === 0) {
+    avvisi.push(t("avvisoNessuna"));
+  }
+  elAvviso.textContent = avvisi.join(" ");
+  elAvviso.hidden = avvisi.length === 0;
 
   mostraFoto(ricetta, testo.nome);
   elTempo.textContent = "⏱️ " + t("minuti", ricetta.tempo);
@@ -190,7 +283,11 @@ function mostraRicetta(risultato, animazione = true) {
   for (const dieta of ricetta.diete) {
     elEtichette.appendChild(creaElemento("li", t(CHIAVI_DIETE[dieta]), "badge badge--" + dieta));
   }
-  elEtichette.hidden = ricetta.diete.length === 0;
+  // Badge in più: la ricetta è stata controllata con il profilo
+  if (profiloAttivo()) {
+    elEtichette.appendChild(creaElemento("li", t("adattaProfilo"), "badge badge--profilo"));
+  }
+  elEtichette.hidden = elEtichette.children.length === 0;
 
   // Ingredienti: ✓ per quelli che l'utente ha già
   elIngredienti.replaceChildren();
@@ -214,6 +311,8 @@ function mostraRicetta(risultato, animazione = true) {
 
   // Il pulsante "Un'altra idea" serve solo se ci sono altre ricette
   bottoneAltraIdea.hidden = risultati.length < 2;
+  mostraVarianti();
+  segnaComeVista(ricetta.id);
 
   // Mostra la ricetta con una piccola animazione
   boxVuoto.hidden = true;
@@ -225,13 +324,53 @@ function mostraRicetta(risultato, animazione = true) {
   }
 }
 
+// Le altre ricette che usano almeno uno degli ingredienti scritti,
+// come piccole schede con foto: un clic e si apre quella ricetta.
+function mostraVarianti() {
+  listaVarianti.replaceChildren();
+  risultati.forEach(function (risultato, indice) {
+    if (indice === posizione || risultato.punti === 0) return;
+    const ricetta = risultato.ricetta;
+    const testo = ricetta[linguaAttuale] || ricetta.it;
+
+    const bottone = document.createElement("button");
+    bottone.type = "button";
+    bottone.className = "variante";
+    if (ricetta.foto) {
+      const img = document.createElement("img");
+      img.src = ricetta.foto.file;
+      img.alt = "";
+      img.loading = "lazy";
+      img.width = 320;
+      img.height = 200;
+      img.className = "variante__foto";
+      bottone.appendChild(img);
+    } else {
+      bottone.appendChild(creaElemento("span", ricetta.emoji, "variante__foto variante__foto--emoji"));
+    }
+    bottone.appendChild(creaElemento("span", testo.nome, "variante__nome"));
+    bottone.appendChild(creaElemento("span", "⏱️ " + t("minuti", ricetta.tempo), "variante__tempo"));
+    bottone.addEventListener("click", function () {
+      posizione = indice;
+      mostraRicetta(risultati[posizione]);
+      sezioneRisultato.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    const voce = document.createElement("li");
+    voce.appendChild(bottone);
+    listaVarianti.appendChild(voce);
+  });
+  boxVarianti.hidden = listaVarianti.children.length === 0;
+}
+
 // chiave = nome del testo in js/lingue.js, es. "erroreVuoto"
-function mostraErrore(chiave) {
+// conFocus = false per non aprire la tastiera del telefono (es. errori della voce)
+function mostraErrore(chiave, conFocus = true) {
   erroreMostrato = chiave;
   boxErrore.textContent = t(chiave);
   boxErrore.hidden = false;
   campoIngredienti.setAttribute("aria-invalid", "true");
-  campoIngredienti.focus();
+  if (conFocus) campoIngredienti.focus();
 }
 
 function nascondiErrore() {
@@ -255,19 +394,36 @@ function scorriAlRisultato() {
 // Cerca con gli ingredienti e la dieta scelti ADESSO e mostra la prima ricetta.
 // Restituisce false se il campo ingredienti è vuoto.
 function eseguiRicerca() {
-  ingredientiUtente = leggiIngredienti(campoIngredienti.value);
-  if (ingredientiUtente.length === 0) {
+  const scritti = leggiIngredienti(campoIngredienti.value);
+  if (scritti.length === 0) {
     mostraErrore("erroreVuoto");
     return false;
   }
   nascondiErrore();
 
+  // Gli ingredienti vietati dal profilo non contano nella ricerca
+  ingredientiVietati = scritti.filter(vietatoDalProfilo);
+  ingredientiUtente = scritti.filter(function (i) { return !ingredientiVietati.includes(i); });
+
   const dieta = modulo.querySelector('input[name="dieta"]:checked').value;
   risultati = cercaRicette(ingredientiUtente, dieta);
   posizione = 0;
 
+  // Nessuna ricetta va bene per il profilo e la dieta scelti
+  if (risultati.length === 0) {
+    boxRicetta.hidden = true;
+    boxVuoto.hidden = false;
+    mostraErrore("erroreProfilo", false);
+    return false;
+  }
+
   mostraRicetta(risultati[posizione]);
   return true;
+}
+
+// Vero se sullo schermo c'è una ricerca da rifare (ricetta o "nessuna ricetta")
+function ricercaInCorso() {
+  return !boxRicetta.hidden || erroreMostrato === "erroreProfilo";
 }
 
 modulo.addEventListener("submit", function (evento) {
@@ -282,7 +438,7 @@ modulo.addEventListener("submit", function (evento) {
 // una ricetta che non rispetta la nuova dieta.
 modulo.querySelectorAll('input[name="dieta"]').forEach(function (filtro) {
   filtro.addEventListener("change", function () {
-    if (!boxRicetta.hidden) {
+    if (ricercaInCorso()) {
       eseguiRicerca();
     }
   });
@@ -319,5 +475,13 @@ document.addEventListener("linguacambiata", function () {
   }
   if (erroreMostrato) {
     boxErrore.textContent = t(erroreMostrato);
+  }
+});
+
+// Il profilo è cambiato (js/profilo.js): rifacciamo la ricerca, così
+// non resta sullo schermo una ricetta con un ingrediente vietato
+document.addEventListener("profilocambiato", function () {
+  if (ricercaInCorso()) {
+    eseguiRicerca();
   }
 });
